@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아침 빅뉴스 보드 v0.2.6</title>
-<meta name="app-version" content="0.2.6">
+<title>아침 빅뉴스 보드 v0.2.7</title>
+<meta name="app-version" content="0.2.7">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,6 +51,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mast select{font:inherit;font-size:11px;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 2px}
 .tag{font-size:11px;padding:1px 6px;border-radius:3px;background:var(--wn-bg);color:var(--wn)}
 .banner{margin:10px 0;padding:8px 10px;border-radius:6px;background:var(--wn-bg);color:var(--wn);font-size:13px}
+ @media(min-width:1400px){
+.wrap{max-width:1800px;padding:0 40px 56px}
+.tboxes{column-count:3;column-gap:24px}
+.kwgrid{gap:0 40px}
+}
 .tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
 .tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
@@ -152,7 +157,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.6';
+const APP_VERSION='0.2.7';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
@@ -197,7 +202,7 @@ function head(){
   $('#bn').innerHTML=b;
 }
 
-const EXN={KOSPI:'코스피',KOSDAQ:'코스닥',NASDAQ:'나스닥',NYSE:'뉴욕증권거래소'};
+const EXN={KOSPI:'코스피',KOSDAQ:'코스닥',NASDAQ:'나스닥',NYSE:'뉴욕'};
 function exl(c,st){const e=(c.exchange||(st&&st.exchange)||'').toUpperCase();if(EXN[e])return EXN[e];const t=String(c.ticker||'');if(/\.KS$/i.test(t))return'코스피';if(/\.KQ$/i.test(t))return'코스닥';return c.market==='US'?'미국':c.market==='KR'?'한국':String(c.market||'')}
 const lvl=n=>n.importance>=5?3:n.importance>=4?2:n.importance>=3?1:0;
 const tname=t=>TOPICS[t]||t;
