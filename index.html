@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tboxes{column-gap:20px}
 .kwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
 .kwgrid>.a{grid-column:2}
-.kwgrid>.g{grid-column:1;grid-row:1/span 3;position:sticky;top:112px}
+.kwgrid>.g{grid-column:1;grid-row:1/span 3;position:sticky;top:124px}
 }
 .mast{padding:16px 0 8px;border-bottom:2px solid var(--ink)}
 .mast .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px}
@@ -45,14 +45,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mast select{font:inherit;font-size:11px;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 2px}
 .tag{font-size:11px;padding:1px 6px;border-radius:3px;background:var(--wn-bg);color:var(--wn)}
 .banner{margin:10px 0;padding:8px 10px;border-radius:6px;background:var(--wn-bg);color:var(--wn);font-size:13px}
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;height:46px}
+.tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
 .tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
-.tabs button{flex:1;padding:0;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font-weight:500}
-.kwbar{position:sticky;top:46px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:9px 0;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:1;padding:0 6px;background:var(--sf);border:1px solid var(--line);border-radius:10px;color:var(--ink2);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kwbar{position:sticky;top:58px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:9px 0;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .kwbar::-webkit-scrollbar{display:none}
 .kwbar .chip{flex:none}
-.tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}
+.tabs button.on .asof{color:inherit;opacity:.7}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--ink2);font-size:13px}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
