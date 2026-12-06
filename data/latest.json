@@ -1,0 +1,953 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-06",
+  "window": {
+    "start": "2026-12-05T00:00:00+09:00",
+    "end": "2026-12-06T06:00:00+09:00"
+  },
+  "generated_at": "2026-12-06T15:29:05+09:00",
+  "news": [
+    {
+      "id": "n001",
+      "topic": "market",
+      "title": "AI 두 축이 흔들리자 뉴욕증시 급락…나스닥 2.37%↓",
+      "source": "로이터·AP",
+      "url": "https://apnews.com/article/stocks-dow-nasdaq-wall-street-3bc4ddd96bd53fd0f3b81dafae86ad06",
+      "published_at": "2026-12-05T06:32:00+09:00",
+      "summary": "엔비디아가 분기보고서(10-Q) 제출을 늦출 수 있다는 보도에 7.8% 빠지고, 오픈AI가 4분기 매출 목표에 못 미친다는 WSJ 보도까지 겹치며 AI 관련주가 무너졌다. S&P500은 1.47% 내린 7,297.07, 다우는 0.77% 내린 50,760.79에 마감했고 반도체지수는 6.4% 하락했다.",
+      "importance": 5,
+      "keyword_ids": [
+        "k02"
+      ]
+    },
+    {
+      "id": "n002",
+      "topic": "market",
+      "title": "코스피, 주간 6.63% 올랐지만 금요일 5.01% 폭락…5,241.55 마감",
+      "source": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2657141",
+      "published_at": "2026-12-05T06:00:00+09:00",
+      "summary": "지난주(11월 30일~12월 4일) 코스피는 325.87포인트(6.63%) 오른 5,241.55, 코스닥은 0.34% 오른 711.39로 마감했다. 4일 하루에만 코스피가 5.01%, 코스닥이 5.92% 빠지며 코스닥은 주간 상승분 대부분을 반납했고, 코스피도 6거래일 연속 상승 행진을 멈췄다.",
+      "importance": 4,
+      "keyword_ids": []
+    },
+    {
+      "id": "n003",
+      "topic": "market",
+      "title": "이번 주 美 FOMC·11월 CPI·선물옵션 만기…코스피 방향 가른다",
+      "source": "조선비즈",
+      "url": "https://www.chosun.com/economy/stock-finance/2026/12/06/GU4TGZBVMI3DMMLFMVRDIZRSMM/",
+      "published_at": "2026-12-06T06:00:00+09:00",
+      "summary": "9일(현지) 연준이 25bp 인상에 나설 확률이 95%로 반영됐고, 시장은 인상 폭보다 점도표와 케빈 워시 의장의 발언을 본다. 10일 발표되는 11월 CPI 컨센서스는 3.8%, NH투자증권은 이번 주 코스피 예상 범위를 5,000~5,900으로 제시했다.",
+      "importance": 3,
+      "keyword_ids": []
+    },
+    {
+      "id": "n004",
+      "topic": "market",
+      "title": "'오마하의 현인' 워런 버핏, 가족장으로 영면",
+      "source": "AP·CNBC",
+      "url": "https://www.cnbc.com/2026/12/05/warren-buffett-buried-in-small-ceremony-according-to-the-ap.html",
+      "published_at": "2026-12-05T22:40:00+09:00",
+      "summary": "버크셔해서웨어는 버핏이 1일 96세로 별세했다고 밝혔고, 장남 하워드 버핏 이사회 회장은 AP에 3일 오마하에서 세 자녀와 여동생이 참석한 가운데 장례를 치렀다고 전했다. 주주를 위한 추모는 내년 정기주주총회에서 이뤄진다.",
+      "importance": 4,
+      "keyword_ids": []
+    },
+    {
+      "id": "n005",
+      "topic": "ai_tech",
+      "title": "앤트로픽·오픈AI \"인터넷 암호 일부에 취약점\"…양자내성 전환 앞당긴다",
+      "source": "앤트로픽",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "published_at": "2026-12-05T00:00:00+09:00",
+      "summary": "두 회사는 5일 공동성명에서 미공개 모델을 시험하던 중 현행 암호 일부의 수학적 약점을 각각 발견했다고 밝혔다. 미국의 양자내성 암호 표준에는 영향이 없고 즉각적 위협도 아니지만, 정부의 전환 촉구를 지지하며 자사 시스템 전환 시점을 2027년 상반기로 앞당기겠다고 했다.",
+      "importance": 5,
+      "keyword_ids": [
+        "k01"
+      ]
+    },
+    {
+      "id": "n006",
+      "topic": "ai_tech",
+      "title": "오픈AI 연환산 매출 500억 달러…내부 목표 20% 밑돌아",
+      "source": "조선비즈 영문판",
+      "url": "https://prod.biz.chosun.com/en/en-finance/2026/12/05/CTB3UY72RNG53MZULZGRDMCBQI/",
+      "published_at": "2026-12-05T06:58:00+09:00",
+      "summary": "WSJ 보도에 따르면 오픈AI의 11월 말 연환산 매출은 500억 달러(약 67조원)로, 두 달 전과 비슷한 수준에서 4분기 내부 전망을 약 20% 밑돌았다. GPT-6.2 출시 이후에도 성장이 둔화했고, 같은 날 엔비디아는 10-Q 제출을 미룬 채 주가가 7.81% 내린 138.81달러에 마감했다.",
+      "importance": 4,
+      "keyword_ids": [
+        "k02"
+      ]
+    },
+    {
+      "id": "n007",
+      "topic": "ai_tech",
+      "title": "SK하이닉스 계열 솔리다임, 59조원 뉴욕 낸드 공장 계획 철회",
+      "source": "연합뉴스TV",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261205000728f9M",
+      "published_at": "2026-12-05T00:07:00+09:00",
+      "summary": "로이터가 소식통을 인용해 솔리다임이 뉴욕주에 450억 달러(59조4,000억원) 규모 낸드플래시 공장 2곳을 짓는 계획을 접었다고 보도했고, 캐시 호컬 뉴욕주지사 대변인도 철회를 확인했다. 낸드 시장 둔화와 중국 다롄 공장 장비 반입 허가 지연이 배경으로 꼽혔다. SK하이닉스는 \"확정된 바 없다\"고 밝혔다.",
+      "importance": 3,
+      "keyword_ids": [
+        "k03"
+      ]
+    },
+    {
+      "id": "n008",
+      "topic": "geopolitics",
+      "title": "호르무즈 F-16 추락, '아군 오사' 가능성…이란은 주장 번복",
+      "source": "로이터·알자지라",
+      "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+      "published_at": "2026-12-05T18:10:00+09:00",
+      "summary": "미군은 4일 오만 연안에서 비상 탈출한 F-16 조종사를 구조했고 \"상태가 양호하다\"고 밝혔다. 이란 합동군사령부는 5일 자국 방공망 자료를 근거로 \"다른 미군 F-16에 오인 격추됐다\"고 주장했고, 앞서 격추를 보도한 메흐르통신은 이를 철회했다. 미 언론은 아군 오사 가능성을 조사 중이라고 전했다.",
+      "importance": 3,
+      "keyword_ids": [
+        "k05"
+      ]
+    },
+    {
+      "id": "n009",
+      "topic": "geopolitics",
+      "title": "러, 우크라이나 전역 공습…최소 12명 사망, 드니프로 수력발전소 겨냥",
+      "source": "로이터",
+      "url": "https://www.reuters.com/5f374b32b07b/world/europe/four-killed-by-russian-attacks-ukraine-zelenskiy-says-2026-12-05/",
+      "published_at": "2026-12-05T18:59:00+09:00",
+      "summary": "우크라이나 당국에 따르면 4일 밤부터 5일까지 러시아 공격으로 최소 12명이 숨졌다. 남부 자포리자 오후 공습으로 4명, 전선 마을 발라비네에서 3t 활공폭탄으로 2명이 각각 숨졌고, 총리는 카니우 수력발전소가 주요 표적이었다고 밝혔다.",
+      "importance": 4,
+      "keyword_ids": [
+        "k05"
+      ]
+    },
+    {
+      "id": "n010",
+      "topic": "geopolitics",
+      "title": "크렘린 \"유럽이 우크라이나 협상 입장 먼저 밝혀라\"…EU·NATO는 협상 촉구",
+      "source": "로이터",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/05/kremlin-says-it-wants-europeans-to-clarify-their-position-on-ukraine-talks-state-media-report",
+      "published_at": "2026-12-05T22:04:00+09:00",
+      "summary": "페스코프 대변인은 5일 유럽과의 대화가 필요하지만 어떤 대표와 협상이 생산적일지 불확실하다고 말했다. 앞서 EU·E5·NATO·우크라이나는 4일 밤 공동성명에서 러시아에 \"날짜를 정해 협상에 나오라\"고 촉구했다. 영·프는 크렘린이 유포한 정상 통화 녹취록을 \"조잡한 위조\"라고 반박했다.",
+      "importance": 2,
+      "keyword_ids": [
+        "k05"
+      ]
+    },
+    {
+      "id": "n011",
+      "topic": "geopolitics",
+      "title": "트럼프, 북중 정상회담에 \"우린 만날 것\"…누구와 만나는지는 함구",
+      "source": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261204178000071",
+      "published_at": "2026-12-05T00:14:00+09:00",
+      "summary": "트럼프 대통령은 4일(현지) 백악관에서 기자가 시진핑·김정은 정상회담을 언급하자 질문을 끊고 \"우린 만날 것이다\"라고만 말했다. 그는 14~15일 마이애미 G20에서 시 주석과 만날 예정이지만 김 위원장과의 회동은 아직 일정이 잡히지 않았다.",
+      "importance": 2,
+      "keyword_ids": []
+    },
+    {
+      "id": "n012",
+      "topic": "domestic",
+      "title": "12월 첫 주말 '겨울 물폭탄'…전국 강풍·낙뢰에 항공편 결항",
+      "source": "한국경제",
+      "url": "https://www.hankyung.com/article/2026120514927",
+      "published_at": "2026-12-05T21:52:00+09:00",
+      "summary": "5일 전국에 강풍을 동반한 겨울비가 쏟아지며 제주에서만 강풍 피해 신고 31건, 국내선 43편 결항과 123편 지연이 발생했다. 서울 하루 강수량은 오후 8시 기준 41.2㎜로 1907년 관측 이후 12월 기준 세 번째로 많았고, 비는 6일까지 이어진다.",
+      "importance": 2,
+      "keyword_ids": []
+    },
+    {
+      "id": "n013",
+      "topic": "domestic",
+      "title": "거제 캠핑장서 SUV가 어린이 3명 덮쳐…6세 여아 숨져",
+      "source": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261205028551057",
+      "published_at": "2026-12-05T11:25:00+09:00",
+      "summary": "5일 오전 9시 21분께 거제시 한 캠핑장에서 40대 여성이 몰던 SUV가 주차 공간으로 우회전하다 바닥에 앉아 있던 어린이 3명을 쳤다. 6세 여아가 심정지 상태로 병원에 옮겨졌으나 숨졌고 8세 여아와 6세 남아가 다쳤다. 운전자는 음주·마약 검사에서 음성이었고 경찰은 사고 경위를 조사 중이다.",
+      "importance": 2,
+      "keyword_ids": []
+    },
+    {
+      "id": "n014",
+      "topic": "domestic",
+      "title": "전국법원장 '조희대 탄핵 반대'에 여야 정면 충돌",
+      "source": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261205_0003896995",
+      "published_at": "2026-12-05T11:49:00+09:00",
+      "summary": "전국법원장회의가 4일 \"재판의 독립을 침해하는 부당한 탄핵에 단호히 반대한다\"는 공동 입장을 사실상 만장일치로 내자, 민주당은 \"대법원장을 비호하는 집단행동\"이라 비판했고 국민의힘은 \"탄핵 기각 시 당 해산\"까지 거론하며 맞섰다.",
+      "importance": 3,
+      "keyword_ids": []
+    },
+    {
+      "id": "n015",
+      "topic": "domestic",
+      "title": "민주당, 9일 의원총회서 탄핵안 보고…15일 본회의 강행 수순",
+      "source": "동아일보",
+      "url": "https://www.donga.com/news/Politics/article/all/20261204/135147108/2",
+      "published_at": "2026-12-05T01:40:00+09:00",
+      "summary": "민주당은 9일 의원총회에서 조희대 대법원장 탄핵소추안을 의원들에게 보고하고, 15일 본회의 전에 발의해 강행 처리할 가능성이 제기된다. 탄핵소추추진단은 헌법재판소를 향한 인용 압박 발언도 이어갔다.",
+      "importance": 3,
+      "keyword_ids": []
+    },
+    {
+      "id": "n016",
+      "topic": "crypto",
+      "title": "비트코인 4만 달러선까지 급락…한 달 만에 반토막",
+      "source": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261206002000091",
+      "published_at": "2026-12-06T03:46:00+09:00",
+      "summary": "코인베이스 기준 비트코인은 5일(미 동부) 4만3,041달러로 24시간 전보다 14.74% 빠졌고, 오전에는 4만810달러까지 밀려 2024년 1월 이후 최저를 찍었다. 사상 최고가(12만6,210달러) 대비 66% 하락했고, 선물 시장에서는 83억 달러 강제 청산이 나왔다. 공포·탐욕 지수는 8로 '극도의 공포' 수준이다.",
+      "importance": 5,
+      "keyword_ids": [
+        "k04"
+      ]
+    },
+    {
+      "id": "n017",
+      "topic": "crypto",
+      "title": "국내 비트코인 6,000만원 붕괴…'사토시 지갑' 루머까지",
+      "source": "뉴스1",
+      "url": "https://www.fnnews.com/news/202612052127132946",
+      "published_at": "2026-12-05T21:27:00+09:00",
+      "summary": "5일 업비트에서 비트코인은 5,922만2,000원까지 내려 2024년 2월 이후 처음 6,000만원 아래로 떨어졌다. 해외 가격(4만2,800달러)보다 5%가량 높은 김치프리미엄이 유지되는 가운데, '사토시 지갑 이동설'은 아캄 인텔리전스가 초기 채굴자일 가능성이 높다고 진화했다. 개발진은 내년 1월까지 비트코인용 양자내성 암호 체계를 공개하겠다고 밝혔다.",
+      "importance": 4,
+      "keyword_ids": [
+        "k01",
+        "k04"
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "id": "k01",
+      "name": "양자내성암호",
+      "name_en": "Post-Quantum Cryptography",
+      "topic": "ai_tech",
+      "summary": "앤트로픽과 오픈AI가 자사 모델을 시험하다 현행 암호 일부의 수학적 약점을 찾았다고 공동 발표하고, 시스템 전환 시점을 2027년 상반기로 앞당겼다. 미국 NIST의 양자내성 표준(ML-KEM·ML-DSA) 채택과 '지금 쌓아둔 데이터가 나중에 열린다'는 소급 해독 우려가 맞물려, 암호를 갈아끼우는 수요가 보안·양자 기업으로 번지는 구간이다.",
+      "news_ids": [
+        "n005",
+        "n017"
+      ],
+      "companies": [
+        {
+          "ticker": "IBM",
+          "name": "IBM",
+          "market": "US",
+          "role": "양자내성 암호 표준(ML-KEM·ML-DSA) 설계와 양자컴퓨터 개발",
+          "relation": "confirmed",
+          "reason": "NIST 양자내성 표준 ML-KEM·ML-DSA 설계에 IBM 연구진이 참여한 사실이 공개돼 있음"
+        },
+        {
+          "ticker": "PANW",
+          "name": "팔로알토 네트웍스",
+          "market": "US",
+          "role": "암호 전환(크립토 애자일리티) 수요를 흡수하는 보안 플랫폼",
+          "relation": "speculative",
+          "reason": "PQC 전환 수요가 보안 장비 교체로 이어진다는 테마 해석이며, 이번 발표와 관련한 회사 공시는 없음"
+        },
+        {
+          "ticker": "IONQ",
+          "name": "아이온큐",
+          "market": "US",
+          "role": "양자컴퓨터 하드웨어",
+          "relation": "speculative",
+          "reason": "암호를 깨는 쪽의 진척이 곧 재료가 되는 테마 연결로, 회사의 공식 발표 근거는 없음"
+        },
+        {
+          "ticker": "356680.KQ",
+          "name": "엑스게이트",
+          "market": "KR",
+          "role": "양자내성 VPN·암호모듈 보안장비",
+          "relation": "speculative",
+          "reason": "국내 PQC 테마 대표주로 묶이지만 공공·금융 암호 전환 수주 공시는 확인되지 않음"
+        },
+        {
+          "ticker": "456010.KQ",
+          "name": "아이씨티케이",
+          "market": "KR",
+          "role": "PQC 암호 IP를 적용한 보안칩",
+          "relation": "speculative",
+          "reason": "국내에서 PQC 테마로 가장 먼저 묶이는 종목이나, 이번 발표와 직접 연결되는 공시는 없음"
+        },
+        {
+          "ticker": "115500.KQ",
+          "name": "케이씨에스",
+          "market": "KR",
+          "role": "양자내성 VPN·구간암호화 장비",
+          "relation": "speculative",
+          "reason": "국가·공공기관 암호 전환 발주가 실적 변수라는 테마 해석이며 근거 공시는 없음"
+        },
+        {
+          "ticker": "203650.KQ",
+          "name": "드림시큐리티",
+          "market": "KR",
+          "role": "양자내성 인증서·전자서명 솔루션",
+          "relation": "speculative",
+          "reason": "암호 전환의 '인증' 영역을 맡는 테마 연결로, 수주 공시는 확인되지 않음"
+        }
+      ]
+    },
+    {
+      "id": "k02",
+      "name": "AI 모델·인프라",
+      "name_en": "AI Models & Infrastructure",
+      "topic": "ai_tech",
+      "summary": "엔비디아가 분기보고서(10-Q) 제출을 늦출 수 있다는 보도에 7.81% 빠지고, 오픈AI의 연환산 매출이 내부 목표를 20% 밑돌았다는 보도까지 겹쳐 나스닥이 2.37% 밀렸다. 'AI 설비투자 사이클'이 꺾이는지가 12월 증시의 최대 변수다.",
+      "news_ids": [
+        "n001",
+        "n006"
+      ],
+      "companies": [
+        {
+          "ticker": "NVDA",
+          "name": "엔비디아",
+          "market": "US",
+          "role": "AI 가속기(GPU) 공급",
+          "relation": "confirmed",
+          "reason": "AI 가속기 매출이 공시·실적발표로 확인되는 회사이며, 12.04 7.81% 급락의 당사자"
+        },
+        {
+          "ticker": "MSFT",
+          "name": "마이크로소프트",
+          "market": "US",
+          "role": "오픈AI 최대 투자사·애저 AI 인프라",
+          "relation": "confirmed",
+          "reason": "오픈AI 투자와 애저 AI 인프라 사업이 공식 발표·공시로 확인됨"
+        },
+        {
+          "ticker": "AMZN",
+          "name": "아마존",
+          "market": "US",
+          "role": "앤트로픽 투자사·자체 AI칩",
+          "relation": "confirmed",
+          "reason": "앤트로픽 대규모 투자와 자체 AI칩 트레이니엄이 공식 발표로 확인됨"
+        },
+        {
+          "ticker": "000660.KS",
+          "name": "SK하이닉스",
+          "market": "KR",
+          "role": "HBM(고대역폭 메모리) 공급",
+          "relation": "confirmed",
+          "reason": "HBM 양산·매출이 실적발표에서 공식 확인되는 AI 서버 메모리 공급사"
+        },
+        {
+          "ticker": "005930.KS",
+          "name": "삼성전자",
+          "market": "KR",
+          "role": "HBM4·파운드리·AI 서버 메모리",
+          "relation": "confirmed",
+          "reason": "HBM4와 파운드리 수주, AI 서버용 D램·SSD 공급이 공식 발표로 확인됨"
+        },
+        {
+          "ticker": "035420.KS",
+          "name": "NAVER",
+          "market": "KR",
+          "role": "하이퍼클로바X·AI 데이터센터",
+          "relation": "confirmed",
+          "reason": "자체 파운데이션 모델과 데이터센터 운영이 공식 발표로 확인됨"
+        },
+        {
+          "ticker": "018260.KS",
+          "name": "삼성에스디에스",
+          "market": "KR",
+          "role": "생성형 AI 플랫폼(패브릭스)·클라우드",
+          "relation": "confirmed",
+          "reason": "기업용 생성형 AI 플랫폼과 클라우드 데이터센터 사업이 공식 발표로 확인됨"
+        }
+      ]
+    },
+    {
+      "id": "k03",
+      "name": "낸드·메모리",
+      "name_en": "NAND & Memory",
+      "topic": "ai_tech",
+      "summary": "SK하이닉스 계열 솔리다임이 뉴욕주에 짓기로 했던 59조 원 규모 낸드 공장 2곳 계획을 접었다. 낸드 시장 둔화와 중국 다롄 공장 장비 반입 지연이 배경으로 꼽혔다. 같은 날 필라델피아 반도체지수는 6.4% 빠졌다.",
+      "news_ids": [
+        "n007"
+      ],
+      "companies": [
+        {
+          "ticker": "MU",
+          "name": "마이크론",
+          "market": "US",
+          "role": "낸드·D램 메모리 생산",
+          "relation": "confirmed",
+          "reason": "낸드·D램 사업 부문이 공시로 확인되는 메모리 3강 중 하나"
+        },
+        {
+          "ticker": "TSM",
+          "name": "TSMC",
+          "market": "US",
+          "role": "낸드 컨트롤러·HBM 베이스 다이 위탁생산",
+          "relation": "speculative",
+          "reason": "메모리·AI 칩이 거쳐 가는 파운드리라는 간접 연결이며, 낸드 공장 철회와의 직접 근거는 없음"
+        },
+        {
+          "ticker": "AVGO",
+          "name": "브로드컴",
+          "market": "US",
+          "role": "SSD 컨트롤러·커스텀 AI ASIC",
+          "relation": "confirmed",
+          "reason": "SSD 컨트롤러와 커스텀 AI 반도체가 공식 제품군으로 확인됨"
+        },
+        {
+          "ticker": "000660.KS",
+          "name": "SK하이닉스",
+          "market": "KR",
+          "role": "솔리다임 모회사·낸드 사업",
+          "relation": "confirmed",
+          "reason": "솔리다임이 SK하이닉스 계열사라는 사실이 보도와 회사 확인으로 드러난 사안의 당사자"
+        },
+        {
+          "ticker": "005930.KS",
+          "name": "삼성전자",
+          "market": "KR",
+          "role": "낸드 점유율 1위 메모리 사업",
+          "relation": "confirmed",
+          "reason": "낸드·D램 사업 부문이 공시로 확인되는 메모리 1위 사업자"
+        },
+        {
+          "ticker": "042700.KS",
+          "name": "한미반도체",
+          "market": "KR",
+          "role": "HBM·메모리 후공정(TC본더) 장비",
+          "relation": "confirmed",
+          "reason": "메모리 후공정 장비 공급이 공식 제품·수주 발표로 확인됨"
+        },
+        {
+          "ticker": "058470.KQ",
+          "name": "리노공업",
+          "market": "KR",
+          "role": "메모리·AI칩 테스트 소켓·핀",
+          "relation": "confirmed",
+          "reason": "반도체 테스트 소켓·핀이 공식 사업으로 확인되는 소모품 공급사"
+        }
+      ]
+    },
+    {
+      "id": "k04",
+      "name": "가상자산",
+      "name_en": "Crypto",
+      "topic": "crypto",
+      "summary": "비트코인이 4만3,041달러까지 밀리며 사상 최고가(12만6,210달러) 대비 66% 하락했다. 국내에서도 6,000만 원이 붕괴했고, 선물 시장에서는 83억 달러 강제 청산이 나왔다. 위험자산 회피가 코인부터 때리는 국면.",
+      "news_ids": [
+        "n016",
+        "n017"
+      ],
+      "companies": [
+        {
+          "ticker": "COIN",
+          "name": "코인베이스",
+          "market": "US",
+          "role": "미국 최대 가상자산 거래소",
+          "relation": "confirmed",
+          "reason": "거래 수수료 수익이 거래량·코인 가격에 직결되는 상장 거래소"
+        },
+        {
+          "ticker": "MSTR",
+          "name": "스트래티지",
+          "market": "US",
+          "role": "비트코인 대량 보유 회사",
+          "relation": "confirmed",
+          "reason": "비트코인 보유량이 공시로 확인되는 보유 법인"
+        },
+        {
+          "ticker": "041190.KQ",
+          "name": "우리기술투자",
+          "market": "KR",
+          "role": "가상자산 거래소 지분 보유 테마",
+          "relation": "speculative",
+          "reason": "코인 테마 대표주로 거래되지만 이번 급락과 실적의 직접 연결은 공시로 확인되지 않음"
+        },
+        {
+          "ticker": "003530.KS",
+          "name": "한화투자증권",
+          "market": "KR",
+          "role": "가상자산 거래소 지분·수탁 사업 기대",
+          "relation": "speculative",
+          "reason": "수탁 사업 진출 기대가 붙은 증권주로, 확정된 공시 근거는 없음"
+        },
+        {
+          "ticker": "112040.KQ",
+          "name": "위메이드",
+          "market": "KR",
+          "role": "위믹스(WEMIX) 토큰 발행사",
+          "relation": "confirmed",
+          "reason": "자체 토큰 발행·가격이 실적과 주가에 직접 영향을 주는 발행사로 확인됨"
+        }
+      ]
+    },
+    {
+      "id": "k05",
+      "name": "에너지·방산",
+      "name_en": "Energy & Defense",
+      "topic": "geopolitics",
+      "summary": "오만 연안에서 미군 F-16이 추락하고 호르무즈 해협 긴장이 다시 올라왔다. 같은 주말 러시아는 우크라이나 전역을 공습해 12명 이상이 숨졌다. 중동·흑해 리스크가 유가 프리미엄과 방산 수주 모멘텀을 동시에 밀어 올리는 구간.",
+      "news_ids": [
+        "n008",
+        "n009",
+        "n010"
+      ],
+      "companies": [
+        {
+          "ticker": "XOM",
+          "name": "엑슨모빌",
+          "market": "US",
+          "role": "메이저 오일·정유",
+          "relation": "confirmed",
+          "reason": "유가 프리미엄이 실적에 직결되는 메이저 오일 사업자"
+        },
+        {
+          "ticker": "CVX",
+          "name": "셰브론",
+          "market": "US",
+          "role": "정유·탐사 메이저",
+          "relation": "confirmed",
+          "reason": "정유·탐사 사업이 공시로 확인되는 메이저 오일"
+        },
+        {
+          "ticker": "LMT",
+          "name": "록히드마틴",
+          "market": "US",
+          "role": "미사일·방공 등 방산",
+          "relation": "confirmed",
+          "reason": "미사일·방공 체계가 공식 사업으로 확인되는 미국 최대 방산사"
+        },
+        {
+          "ticker": "010950.KS",
+          "name": "S-Oil",
+          "market": "KR",
+          "role": "국내 정유·정제마진",
+          "relation": "confirmed",
+          "reason": "정유 사업과 정제마진이 실적을 좌우하는 국내 정유 3사 중 하나"
+        },
+        {
+          "ticker": "024060.KQ",
+          "name": "흥구석유",
+          "market": "KR",
+          "role": "에너지 테마 소형주",
+          "relation": "speculative",
+          "reason": "유가 급등락에 민감하게 움직이는 테마 성격이며, 이번 사안과의 사업적 근거는 없음"
+        },
+        {
+          "ticker": "012450.KS",
+          "name": "한화에어로스페이스",
+          "market": "KR",
+          "role": "K9·천무 등 지상방산·항공엔진",
+          "relation": "confirmed",
+          "reason": "지상 방산과 항공엔진 수주 잔고가 공시·실적으로 확인됨"
+        },
+        {
+          "ticker": "079550.KS",
+          "name": "LIG디펜스앤에어로스페이스",
+          "market": "KR",
+          "role": "유도무기·방공체계",
+          "relation": "confirmed",
+          "reason": "유도무기·방공체계가 공식 사업으로 확인되는 방산사"
+        }
+      ]
+    }
+  ],
+  "stocks": {
+    "IBM": {
+      "name": "IBM",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 270.61,
+      "returns": {
+        "1M": 6.41,
+        "6M": -10.33,
+        "1Y": -12.12,
+        "3Y": 67.08
+      }
+    },
+    "PANW": {
+      "name": "팔로알토 네트웍스",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 466.61,
+      "returns": {
+        "1M": 34.07,
+        "6M": 67.09,
+        "1Y": 134.67,
+        "3Y": 212.72
+      }
+    },
+    "IONQ": {
+      "name": "아이온큐",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 30.99,
+      "returns": {
+        "1M": 4.91,
+        "6M": -52.8,
+        "1Y": -41.18,
+        "3Y": 126.37
+      }
+    },
+    "NVDA": {
+      "name": "엔비디아",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 138.81,
+      "returns": {
+        "1M": -30.64,
+        "6M": -36.52,
+        "1Y": -23.9,
+        "3Y": 192.19
+      }
+    },
+    "MSFT": {
+      "name": "마이크로소프트",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 450,
+      "returns": {
+        "1M": -19.04,
+        "6M": 5.13,
+        "1Y": -6.86,
+        "3Y": 20.25
+      }
+    },
+    "AMZN": {
+      "name": "아마존",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 254.52,
+      "returns": {
+        "1M": -4.33,
+        "6M": 0.29,
+        "1Y": 10.89,
+        "3Y": 72.65
+      }
+    },
+    "MU": {
+      "name": "마이크론",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 727.08,
+      "returns": {
+        "1M": -8.57,
+        "6M": -27.0,
+        "1Y": 206.5,
+        "3Y": 869.96
+      }
+    },
+    "TSM": {
+      "name": "TSMC",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 358.41,
+      "returns": {
+        "1M": -9.44,
+        "6M": -19.44,
+        "1Y": 21.61,
+        "3Y": 257.16
+      }
+    },
+    "AVGO": {
+      "name": "브로드컴",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 317.18,
+      "returns": {
+        "1M": -2.55,
+        "6M": -24.28,
+        "1Y": -18.72,
+        "3Y": 235.89
+      }
+    },
+    "COIN": {
+      "name": "코인베이스",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 91.32,
+      "returns": {
+        "1M": -39.72,
+        "6M": -44.36,
+        "1Y": -66.14,
+        "3Y": -37.72
+      }
+    },
+    "MSTR": {
+      "name": "스트래티지",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 64.4,
+      "returns": {
+        "1M": -54.82,
+        "6M": -50.22,
+        "1Y": -64.02,
+        "3Y": 7.44
+      }
+    },
+    "XOM": {
+      "name": "엑슨모빌",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 162.3,
+      "returns": {
+        "1M": -4.12,
+        "6M": 6.75,
+        "1Y": 39.27,
+        "3Y": 63.03
+      }
+    },
+    "CVX": {
+      "name": "셰브론",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 212.31,
+      "returns": {
+        "1M": -2.14,
+        "6M": 12.72,
+        "1Y": 41.54,
+        "3Y": 47.12
+      }
+    },
+    "LMT": {
+      "name": "록히드마틴",
+      "market": "US",
+      "currency": "USD",
+      "as_of": "2026-12-04",
+      "close": 627.11,
+      "returns": {
+        "1M": 5.39,
+        "6M": 20.82,
+        "1Y": 38.68,
+        "3Y": 39.97
+      }
+    },
+    "356680.KQ": {
+      "name": "엑스게이트",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 31650,
+      "returns": {
+        "1M": 125.43,
+        "6M": 56.3,
+        "1Y": 289.3,
+        "3Y": 431.04
+      }
+    },
+    "456010.KQ": {
+      "name": "아이씨티케이",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 33700,
+      "returns": {
+        "1M": 89.43,
+        "6M": 19.72,
+        "1Y": 119.97,
+        "3Y": null
+      }
+    },
+    "115500.KQ": {
+      "name": "케이씨에스",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 13790,
+      "returns": {
+        "1M": 64.17,
+        "6M": -1.78,
+        "1Y": 34.41,
+        "3Y": 98.13
+      }
+    },
+    "203650.KQ": {
+      "name": "드림시큐리티",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 3545,
+      "returns": {
+        "1M": 64.88,
+        "6M": 10.09,
+        "1Y": 105.03,
+        "3Y": 100.4
+      }
+    },
+    "000660.KS": {
+      "name": "SK하이닉스",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 1268000,
+      "returns": {
+        "1M": -10.7,
+        "6M": -44.82,
+        "1Y": 133.09,
+        "3Y": 894.51
+      }
+    },
+    "005930.KS": {
+      "name": "삼성전자",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 190900,
+      "returns": {
+        "1M": -13.81,
+        "6M": -45.69,
+        "1Y": 76.11,
+        "3Y": 162.95
+      }
+    },
+    "035420.KS": {
+      "name": "NAVER",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 162600,
+      "returns": {
+        "1M": -5.52,
+        "6M": -39.21,
+        "1Y": -34.83,
+        "3Y": -25.24
+      }
+    },
+    "018260.KS": {
+      "name": "삼성에스디에스",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 239500,
+      "returns": {
+        "1M": 16.26,
+        "6M": -10.63,
+        "1Y": 36.08,
+        "3Y": 44.63
+      }
+    },
+    "042700.KS": {
+      "name": "한미반도체",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 170200,
+      "returns": {
+        "1M": -9.03,
+        "6M": -44.01,
+        "1Y": 42.91,
+        "3Y": 182.26
+      }
+    },
+    "058470.KQ": {
+      "name": "리노공업",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 53300,
+      "returns": {
+        "1M": -5.16,
+        "6M": -46.49,
+        "1Y": -18.5,
+        "3Y": 27.98
+      }
+    },
+    "041190.KQ": {
+      "name": "우리기술투자",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 4105,
+      "returns": {
+        "1M": -10.47,
+        "6M": -30.07,
+        "1Y": -50.0,
+        "3Y": -42.1
+      }
+    },
+    "003530.KS": {
+      "name": "한화투자증권",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 3775,
+      "returns": {
+        "1M": -5.39,
+        "6M": -37.08,
+        "1Y": -21.76,
+        "3Y": 19.27
+      }
+    },
+    "112040.KQ": {
+      "name": "위메이드",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 14620,
+      "returns": {
+        "1M": 8.46,
+        "6M": -24.21,
+        "1Y": -47.6,
+        "3Y": -79.55
+      }
+    },
+    "010950.KS": {
+      "name": "S-Oil",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 99800,
+      "returns": {
+        "1M": -13.52,
+        "6M": -12.84,
+        "1Y": 23.98,
+        "3Y": 49.63
+      }
+    },
+    "024060.KQ": {
+      "name": "흥구석유",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 9830,
+      "returns": {
+        "1M": -10.31,
+        "6M": -19.43,
+        "1Y": -20.08,
+        "3Y": 22.88
+      }
+    },
+    "012450.KS": {
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 728000,
+      "returns": {
+        "1M": -1.75,
+        "6M": -31.84,
+        "1Y": -18.66,
+        "3Y": 444.3
+      }
+    },
+    "079550.KS": {
+      "name": "LIG디펜스앤에어로스페이스",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of": "2026-12-04",
+      "close": 455000,
+      "returns": {
+        "1M": 7.31,
+        "6M": -37.93,
+        "1Y": 22.15,
+        "3Y": 361.46
+      }
+    }
+  }
+}
