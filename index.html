@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아침 빅뉴스 보드 v0.2.3</title>
-<meta name="app-version" content="0.2.3">
+<title>아침 빅뉴스 보드 v0.2.4</title>
+<meta name="app-version" content="0.2.4">
 <link rel="icon" href="data:,">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
@@ -111,7 +111,9 @@ details td:first-child,details th:first-child{text-align:left}
 .co-n b{font-weight:600}
 .tk{font-size:11px;color:var(--ink3);margin-left:6px}
 .mk{font-size:11px;color:var(--ink2);background:var(--chip);border-radius:3px;padding:1px 5px;margin-right:6px}
-.pks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.pks{margin:10px 0 2px}
+.pkg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.pkl{flex:none;width:30px;font-size:11px;color:var(--ink3)}
 .pk{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-size:12.5px;color:var(--ink2)}
 .pk i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink3);display:block}
 .pk.on{color:var(--ink);font-weight:500}
@@ -144,7 +146,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.3';
+const APP_VERSION='0.2.4';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
 const PER=['1W','1M','6M','1Y','3Y'];
@@ -213,7 +215,7 @@ function kwView(){
   const seg=(act,items,cur)=>'<span class="seg">'+items.map(x=>'<button data-act="'+act+'" data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</span>';
   const gp=(l,s)=>'<span class="grp"><span class="lbl">'+l+'</span>'+s+'</span>';
   h+='<div class="g"><div class="ctl">'+gp('기간',seg('per',PER.map(p=>[p,p]),S.per))+gp('값',seg('val',[['pct','수익률'],['price','종가']],S.val))+'</div>';
-  h+='<div class="chartbox"><div class="ct" id="ct"></div><div class="leg" id="leg"></div><div id="cbox"><div class="empty">불러오는 중</div></div><div class="note" id="cnote"></div><div class="pks" id="pks">'+k.companies.map(c=>{const col=color(c.ticker);return '<button class="pk'+(col?' on':'')+'" data-act="pick" data-t="'+esc(c.ticker)+'" aria-pressed="'+(col?'true':'false')+'" style="'+(col?'border-color:'+col:'')+'"><i style="'+(col?'background:'+col+';border-color:'+col:'')+'"></i>'+esc(c.name)+'</button>'}).join('')+'</div><details id="tbl"><summary>표로 보기</summary><div id="tblb"></div></details></div></div>';
+  h+='<div class="chartbox"><div class="ct" id="ct"></div><div class="leg" id="leg"></div><div id="cbox"><div class="empty">불러오는 중</div></div><div class="note" id="cnote"></div><div class="pks" id="pks">'+[['국내',k.companies.filter(c=>isKR(c.ticker))],['해외',k.companies.filter(c=>!isKR(c.ticker))]].filter(g=>g[1].length).map(g=>'<div class="pkg"><span class="pkl">'+g[0]+'</span>'+g[1].map(c=>{const col=color(c.ticker);return '<button class="pk'+(col?' on':'')+'" data-act="pick" data-t="'+esc(c.ticker)+'" aria-pressed="'+(col?'true':'false')+'" style="'+(col?'border-color:'+col:'')+'"><i style="'+(col?'background:'+col+';border-color:'+col:'')+'"></i>'+esc(c.name)+'</button>'}).join('')+'</div>').join('')+'</div><details id="tbl"><summary>표로 보기</summary><div id="tblb"></div></details></div></div>';
   h+='<div class="ctl a">'+gp('정렬',seg('sort',[['def','기본'],['ret','수익률순']],S.sort))+'<span class="note" style="margin:0">그래프 아래 종목 아이콘을 눌러 최대 4개까지 표시합니다</span></div>';
   let cs=k.companies.slice();
   if(S.sort==='ret'){const g=c=>{const v=D.stocks[c.ticker]&&D.stocks[c.ticker].returns[S.per];return v==null?-1e9:v};cs.sort((a,b)=>g(b)-g(a))}
@@ -226,8 +228,20 @@ function kwView(){
   return h;
 }
 
+let SELMAP={};try{SELMAP=JSON.parse(localStorage.getItem('selmap_v1')||'{}')||{}}catch(e){SELMAP={}}
+const isKR=t=>/\.(KS|KQ)$/i.test(String(t));
+const selKey=()=>D.date+'|'+S.kw;
+function saveSel(){
+  SELMAP[selKey()]=S.sel.slice();
+  const ks=Object.keys(SELMAP);if(ks.length>200)ks.slice(0,ks.length-200).forEach(k=>delete SELMAP[k]);
+  try{localStorage.setItem('selmap_v1',JSON.stringify(SELMAP))}catch(e){}
+}
 function defaultSel(){
-  const k=sers();S.sel=k.companies.slice(0,3).map(c=>c.ticker);
+  const k=sers(),tk=k.companies.map(c=>c.ticker),saved=SELMAP[selKey()];
+  let sel=null;
+  if(Array.isArray(saved)){sel=saved.filter(t=>tk.indexOf(t)>=0).slice(0,4);if(!sel.length&&saved.length)sel=null}
+  if(!sel)sel=tk.filter(isKR).concat(tk.filter(t=>!isKR(t))).slice(0,3);
+  S.sel=sel;
 }
 async function ensure(ts){
   await Promise.all(ts.filter(t=>!(t in PR)).map(async t=>{try{PR[t]=await jget('data/prices/'+t+'.json')}catch(e){PR[t]=null}}));
@@ -354,7 +368,7 @@ document.addEventListener('click',e=>{
   else if(a==='val')S.val=v;
   else if(a==='sort')S.sort=v;
   else if(a==='open')S.open=S.open===t?null:t;
-  else if(a==='pick'){const i=S.sel.indexOf(t);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<4)S.sel.push(t);else{$('#cnote').textContent='그래프에는 최대 4개 종목까지 표시할 수 있습니다.';return}}
+  else if(a==='pick'){const i=S.sel.indexOf(t);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<4)S.sel.push(t);else{$('#cnote').textContent='그래프에는 최대 4개 종목까지 표시할 수 있습니다.';return}saveSel()}
   render();
 });
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==='kw')updateChart()},150)});
