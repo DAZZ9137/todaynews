@@ -3,18 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아침 빅뉴스 보드 v0.2.0</title>
-<meta name="app-version" content="0.2.0">
+<title>아침 빅뉴스 보드 v0.2.1</title>
+<meta name="app-version" content="0.2.1">
 <link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
-@media(prefers-color-scheme:dark){:root{--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.tboxes{margin-top:12px}
+@media(min-width:1000px){
+.wrap{max-width:1240px;padding:0 24px 48px}
+.tboxes{column-count:2;column-gap:20px}
+.kwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
+.kwgrid>.a{grid-column:1}
+.kwgrid>.g{grid-column:2;grid-row:1/span 3;position:sticky;top:112px}
+}
 .mast{padding:16px 0 8px;border-bottom:2px solid var(--ink)}
-.mast .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mast .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px}
+.mast h1{display:flex;align-items:center;gap:8px}
+.mast .logo{flex:none}
+.dnav{justify-self:center}
+.thm{position:relative;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.thm .tip{position:absolute;right:0;top:38px;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 7px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.thm .tip.on{opacity:1}
+@media(max-width:520px){.mast .top{grid-template-columns:1fr auto}.dnav{grid-column:1/-1;grid-row:2}.mast h1{font-size:20px}}
 .dnav{display:flex;align-items:center;gap:2px;white-space:nowrap}
 .dnav .nb{width:28px;height:28px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .dnav .nb:disabled{opacity:.25;cursor:default}
@@ -22,11 +39,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dnav .today{margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--ink);background:var(--sf);font-size:12px;font-weight:600}
 .dnav .today:disabled{border-color:var(--line);color:var(--ink3);cursor:default}
 .mast h1{margin:0;font:700 22px/1.2 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;letter-spacing:-.02em;white-space:nowrap}
-.mast .row{display:flex;justify-content:flex-end;gap:8px;font-size:11px;color:var(--ink2);margin-top:4px;white-space:nowrap}
+.mast .row{display:flex;justify-content:center;gap:8px;font-size:11px;color:var(--ink2);margin-top:4px;white-space:nowrap}
 .mast select{font:inherit;font-size:11px;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 2px}
 .tag{font-size:11px;padding:1px 6px;border-radius:3px;background:var(--wn-bg);color:var(--wn)}
 .banner{margin:10px 0;padding:8px 10px;border-radius:6px;background:var(--wn-bg);color:var(--wn);font-size:13px}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;height:46px}
+.tabs button .ti{vertical-align:-3px;margin-right:6px}
+.tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
 .tabs button{flex:1;padding:0;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font-weight:500}
 .kwbar{position:sticky;top:46px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:9px 0;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .kwbar::-webkit-scrollbar{display:none}
@@ -35,10 +54,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--ink2);font-size:13px}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
-.tbx{--tbg:var(--chip);--tfg:var(--ink);background:var(--tbg);border-radius:10px;padding:0 12px;margin:14px 0}
+.tbx{--tbg:var(--chip);--tfg:var(--ink);background:color-mix(in srgb,var(--tfg) 3.5%,var(--sf));border:1px solid color-mix(in srgb,var(--tfg) 14%,transparent);border-radius:10px;padding:0 12px;margin:0 0 14px;break-inside:avoid}
 .t-market{--tbg:#f3f7fd;--tfg:#2a62b0}.t-ai_tech{--tbg:#f6f4fd;--tfg:#5642b5}.t-geopolitics{--tbg:#fdf6f0;--tfg:#a8501f}.t-domestic{--tbg:#f2f9f4;--tfg:#2a7447}.t-crypto{--tbg:#fdf9ee;--tfg:#7f5a0a}
-@media(prefers-color-scheme:dark){.t-market{--tbg:#141b26;--tfg:#8bb8f4}.t-ai_tech{--tbg:#1a1826;--tfg:#b3a6f2}.t-geopolitics{--tbg:#231a15;--tfg:#f0a97e}.t-domestic{--tbg:#141f18;--tfg:#7fd49a}.t-crypto{--tbg:#221d11;--tfg:#f0c866}}
-.chip.tc{background:var(--tbg);color:var(--tfg);border-color:color-mix(in srgb,var(--tfg) 35%,transparent)}
+:root[data-theme=dark] .t-market{--tbg:#141b26;--tfg:#8bb8f4}:root[data-theme=dark] .t-ai_tech{--tbg:#1a1826;--tfg:#b3a6f2}:root[data-theme=dark] .t-geopolitics{--tbg:#231a15;--tfg:#f0a97e}:root[data-theme=dark] .t-domestic{--tbg:#141f18;--tfg:#7fd49a}:root[data-theme=dark] .t-crypto{--tbg:#221d11;--tfg:#f0c866}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-market{--tbg:#141b26;--tfg:#8bb8f4}:root:not([data-theme=light]) .t-ai_tech{--tbg:#1a1826;--tfg:#b3a6f2}:root:not([data-theme=light]) .t-geopolitics{--tbg:#231a15;--tfg:#f0a97e}:root:not([data-theme=light]) .t-domestic{--tbg:#141f18;--tfg:#7fd49a}:root:not([data-theme=light]) .t-crypto{--tbg:#221d11;--tfg:#f0c866}}
+.chip.tc{background:color-mix(in srgb,var(--tfg) 4%,var(--sf));color:var(--tfg);border-color:color-mix(in srgb,var(--tfg) 35%,transparent)}
 .chip.tc.on{background:var(--tfg);color:var(--bg);border-color:var(--tfg)}
 .tbh{padding:11px 0 8px;font-size:13px;font-weight:700;color:var(--tfg)}
 .tbh small{font-weight:400;margin-left:6px}
@@ -109,19 +129,18 @@ details td:first-child,details th:first-child{text-align:left}
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="top"><h1>아침 빅뉴스</h1><div class="dnav" id="dnav"></div></div>
-    <div class="row" id="mrow"></div>
+    <div class="top"><h1><svg class="logo" width="26" height="26" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="19" r="13"/><path d="M19 10v9l6 4"/><path d="M19 3v2"/></svg><span>24시간 빅뉴스</span></h1><div class="dnav" id="dnav"></div><button class="thm" id="thm" aria-label="화면 모드"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span class="tip" id="thmtip"></span></button></div>
   </header>
   <div id="bn"></div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-act="tab" data-v="news" id="tn">뉴스 지면</button>
-    <button role="tab" data-act="tab" data-v="kw" id="tk">키워드·관련주</button>
+    <button role="tab" data-act="tab" data-v="news" id="tn"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="26" height="24" rx="3"/><path d="M11 13h10M11 18h16M11 23h16"/><path d="M25 12.5l1.2 1.2 2.3-2.4" stroke="#d93a37"/></svg>뉴스 지면</button>
+    <button role="tab" data-act="tab" data-v="kw" id="tk"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27l7-9 6 5 6-12 5 8 6-4"/><path d="M4 33h30"/></svg>키워드 관련주<small class="asof" id="asof"></small></button>
   </nav>
   <main id="view"><div class="empty">불러오는 중</div></main>
   <p class="foot">자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요. <span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.0';
+const APP_VERSION='0.2.1';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
 const PER=['1W','1M','6M','1Y','3Y'];
@@ -156,11 +175,7 @@ function head(){
   const i=IDX.indexOf(D.date),older=(i>=0&&i<IDX.length-1)?IDX[i+1]:null,newer=i>0?IDX[i-1]:null,isLatest=(i<=0);
   const tri=(d)=>'<svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="'+(d==='l'?'M9 1L2 6l7 5z':'M1 1l7 5-7 5z')+'" fill="currentColor"/></svg>';
   $('#dnav').innerHTML='<button class="nb" data-act="day" data-v="'+(older||'')+'" aria-label="이전 날짜"'+(older?'':' disabled')+'>'+tri('l')+'</button><span class="dt">'+esc(D.date)+'('+wd(D.date)+')</span><button class="nb" data-act="day" data-v="'+(newer||'')+'" aria-label="다음 날짜"'+(newer?'':' disabled')+'>'+tri('r')+'</button><button class="today" data-act="day" data-v=""'+(isLatest?' disabled':'')+'>Today</button>';
-  const gen=String(D.generated_at||'');
-  let h='<span>수집 '+esc(gen.slice(0,10)===D.date?gen.slice(11,16):gen.slice(5,10)+' '+gen.slice(11,16))+'</span>';
-  if(first)h+='<span>시세 '+esc(first.as_of.slice(5))+'</span>';
-  if(window.__EMBED__)h+='<span class="tag">샘플</span>';
-  $('#mrow').innerHTML=h;
+  $('#asof').textContent=first&&first.as_of?'('+first.as_of.slice(5)+' 시세)':'';
   let b='';
   if(!window.__EMBED__){
     const age=(Date.now()-Date.parse(D.generated_at))/36e5;
@@ -180,7 +195,7 @@ function newsView(){
   const art=n=>{const L=lvl(n);return '<article class="art"><div class="th"><h3>'+(L?'<span class="lv l'+L+'" role="img" aria-label="중요도 '+n.importance+'"><i></i><i></i><i></i></span>':'')+esc(n.title)+'</h3><div class="mr">'+esc(n.source)+' · '+esc(hm(n.published_at))+'</div></div><p>'+esc(n.summary)+'</p><div class="tags">'+(n.keyword_ids||[]).map(k=>'<button class="tg" data-act="gokw" data-v="'+esc(k)+'">#'+esc(kwName(k))+'</button>').join('')+'<a class="lnk" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">원문 보기</a></div></article>'};
   const by=(a,b)=>b.importance-a.importance;
   const box=t=>{const l=D.news.filter(n=>n.topic===t).sort(by);return '<section class="tbx t-'+esc(t)+'"><div class="tbh">'+esc(tname(t))+'<small>'+l.length+'건</small></div>'+l.map(art).join('')+'</section>'};
-  (S.topic==='all'?tops:[S.topic]).forEach(t=>{h+=box(t)});
+  h+='<div class="tboxes">';(S.topic==='all'?tops:[S.topic]).forEach(t=>{h+=box(t)});h+='</div>';
   return h;
 }
 
@@ -190,20 +205,20 @@ function kwView(){
   const k=sers();
   let h='<div class="kwbar" id="kwbar">'+D.keywords.map(x=>'<button class="chip'+(x.id===S.kw?' on':'')+'" data-act="kw" data-v="'+esc(x.id)+'">'+esc(x.name)+'</button>').join('')+'</div>';
   const rel=D.news.filter(n=>(k.news_ids||[]).indexOf(n.id)>=0);
-  h+='<div class="kwbox"><p>'+esc(k.summary)+'</p><ul>'+rel.map(n=>'<li><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+'</a></li>').join('')+'</ul></div>';
+  h+='<div class="kwgrid"><div class="kwbox a"><p>'+esc(k.summary)+'</p><ul>'+rel.map(n=>'<li><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+'</a></li>').join('')+'</ul></div>';
   const seg=(act,items,cur)=>'<span class="seg">'+items.map(x=>'<button data-act="'+act+'" data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</span>';
   const gp=(l,s)=>'<span class="grp"><span class="lbl">'+l+'</span>'+s+'</span>';
-  h+='<div class="ctl">'+gp('기간',seg('per',PER.map(p=>[p,p]),S.per))+gp('그래프',seg('style',[['mixed','기본'],['line','모두 선']],S.style))+gp('값',seg('val',[['pct','수익률'],['price','종가']],S.val))+'</div>';
-  h+='<div class="chartbox"><div class="ct" id="ct"></div><div class="leg" id="leg"></div><div id="cbox"><div class="empty">불러오는 중</div></div><div class="note" id="cnote"></div><div class="pks" id="pks">'+k.companies.map(c=>{const col=color(c.ticker);return '<button class="pk'+(col?' on':'')+'" data-act="pick" data-t="'+esc(c.ticker)+'" aria-pressed="'+(col?'true':'false')+'" style="'+(col?'border-color:'+col:'')+'"><i style="'+(col?'background:'+col+';border-color:'+col:'')+'"></i>'+esc(c.name)+'</button>'}).join('')+'</div><details id="tbl"><summary>표로 보기</summary><div id="tblb"></div></details></div>';
-  h+='<div class="ctl">'+gp('정렬',seg('sort',[['def','기본'],['ret','수익률순']],S.sort))+'<span class="note" style="margin:0">그래프 아래 종목 아이콘을 눌러 최대 4개까지 표시합니다</span></div>';
+  h+='<div class="g"><div class="ctl">'+gp('기간',seg('per',PER.map(p=>[p,p]),S.per))+gp('값',seg('val',[['pct','수익률'],['price','종가']],S.val))+'</div>';
+  h+='<div class="chartbox"><div class="ct" id="ct"></div><div class="leg" id="leg"></div><div id="cbox"><div class="empty">불러오는 중</div></div><div class="note" id="cnote"></div><div class="pks" id="pks">'+k.companies.map(c=>{const col=color(c.ticker);return '<button class="pk'+(col?' on':'')+'" data-act="pick" data-t="'+esc(c.ticker)+'" aria-pressed="'+(col?'true':'false')+'" style="'+(col?'border-color:'+col:'')+'"><i style="'+(col?'background:'+col+';border-color:'+col:'')+'"></i>'+esc(c.name)+'</button>'}).join('')+'</div><details id="tbl"><summary>표로 보기</summary><div id="tblb"></div></details></div></div>';
+  h+='<div class="ctl a">'+gp('정렬',seg('sort',[['def','기본'],['ret','수익률순']],S.sort))+'<span class="note" style="margin:0">그래프 아래 종목 아이콘을 눌러 최대 4개까지 표시합니다</span></div>';
   let cs=k.companies.slice();
   if(S.sort==='ret'){const g=c=>{const v=D.stocks[c.ticker]&&D.stocks[c.ticker].returns[S.per];return v==null?-1e9:v};cs.sort((a,b)=>g(b)-g(a))}
-  h+=cs.map(c=>{
+  h+='<div class="a">'+cs.map(c=>{
     const st=D.stocks[c.ticker]||{returns:{}};const col=color(c.ticker);
     return '<div class="co"><div class="co-h"><div class="co-n" data-act="open" data-t="'+esc(c.ticker)+'"><span class="mk">'+esc(exl(c,st))+'</span><b>'+esc(c.name)+'</b><span class="tk">'+esc(c.ticker)+'</span></div><span class="bd '+(c.relation==='confirmed'?'confirmed':'speculative')+'">'+(c.relation==='confirmed'?'확인':'추정')+'</span></div>'
     +'<div class="rets" data-act="open" data-t="'+esc(c.ticker)+'">'+PER.map(p=>{const v=st.returns[p];return '<div class="'+(p===S.per?'cur':'')+'"><small>'+p+'</small><span class="'+cls(v)+'">'+pct(v)+'</span></div>'}).join('')+'</div>'
     +(S.open===c.ticker?'<div class="co-d"><p><b>'+esc(c.role)+'</b></p><p>'+esc(c.reason)+'</p></div>':'')+'</div>';
-  }).join('');
+  }).join('')+'</div></div>';
   return h;
 }
 
@@ -228,7 +243,7 @@ async function updateChart(){
     if(pts&&pts.length>1)items.push({t:t,name:c.name,cur:(p.currency||D.stocks[t].currency),pts:pts});
     else miss.push(c.name);
   });
-  const mode=(S.style==='mixed'&&isBar(S.per))?'bar':'line';
+  const mode='line';
   let val=S.val,note='';
   const curs=Array.from(new Set(items.map(i=>i.cur)));
   if(val==='price'&&curs.length>1){val='pct';note='통화가 달라 수익률로 표시합니다. '}
@@ -314,6 +329,14 @@ async function loadDay(d){
   D=await jget(d?'data/daily/'+d+'.json':'data/latest.json');
   S.date=D.date;S.kw=D.keywords[0].id;S.topic='all';S.open=null;defaultSel();head();
 }
+const TH=['auto','light','dark'],THN={auto:'자동',light:'밝게',dark:'어둡게'};
+function thmSet(m,tip){
+  const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m);
+  const b=$('#thm');b.setAttribute('aria-label','화면 모드: '+THN[m]);b.dataset.m=m;
+  if(tip){const t=$('#thmtip');t.textContent=THN[m];t.classList.add('on');clearTimeout(thmSet.t);thmSet.t=setTimeout(()=>t.classList.remove('on'),1400)}
+}
+(function(){let m='auto';try{const v=localStorage.getItem('theme');if(v==='light'||v==='dark')m=v}catch(e){}thmSet(m,false);
+  $('#thm').addEventListener('click',()=>{const n=TH[(TH.indexOf($('#thm').dataset.m)+1)%3];try{n==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',n)}catch(e){}thmSet(n,true)})})();
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,v=b.dataset.v,t=b.dataset.t;
