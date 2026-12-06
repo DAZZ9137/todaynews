@@ -1,6 +1,7 @@
 {
   "ticker": "XOM",
   "name": "엑슨모빌",
+  "exchange": "NYSE",
   "currency": "USD",
   "as_of": "2026-12-04",
   "adjusted": true,

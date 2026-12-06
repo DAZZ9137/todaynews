@@ -1,6 +1,7 @@
 {
   "ticker": "012450.KS",
   "name": "한화에어로스페이스",
+  "exchange": "KOSPI",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

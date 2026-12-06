@@ -1,6 +1,7 @@
 {
   "ticker": "005930.KS",
   "name": "삼성전자",
+  "exchange": "KOSPI",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

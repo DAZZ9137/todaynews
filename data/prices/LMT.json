@@ -1,6 +1,7 @@
 {
   "ticker": "LMT",
   "name": "록히드마틴",
+  "exchange": "NYSE",
   "currency": "USD",
   "as_of": "2026-12-04",
   "adjusted": true,

@@ -1,6 +1,7 @@
 {
   "ticker": "024060.KQ",
   "name": "흥구석유",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

@@ -1,6 +1,7 @@
 {
   "ticker": "356680.KQ",
   "name": "엑스게이트",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

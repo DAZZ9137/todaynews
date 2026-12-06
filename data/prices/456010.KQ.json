@@ -1,6 +1,7 @@
 {
   "ticker": "456010.KQ",
   "name": "아이씨티케이",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

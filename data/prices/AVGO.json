@@ -1,6 +1,7 @@
 {
   "ticker": "AVGO",
   "name": "브로드컴",
+  "exchange": "NASDAQ",
   "currency": "USD",
   "as_of": "2026-12-04",
   "adjusted": true,

@@ -230,6 +230,7 @@
           "ticker": "IBM",
           "name": "IBM",
           "market": "US",
+          "exchange": "NYSE",
           "role": "양자내성 암호 표준(ML-KEM·ML-DSA) 설계와 양자컴퓨터 개발",
           "relation": "confirmed",
           "reason": "NIST 양자내성 표준 ML-KEM·ML-DSA 설계에 IBM 연구진이 참여한 사실이 공개돼 있음"
@@ -238,6 +239,7 @@
           "ticker": "PANW",
           "name": "팔로알토 네트웍스",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "암호 전환(크립토 애자일리티) 수요를 흡수하는 보안 플랫폼",
           "relation": "speculative",
           "reason": "PQC 전환 수요가 보안 장비 교체로 이어진다는 테마 해석이며, 이번 발표와 관련한 회사 공시는 없음"
@@ -246,6 +248,7 @@
           "ticker": "IONQ",
           "name": "아이온큐",
           "market": "US",
+          "exchange": "NYSE",
           "role": "양자컴퓨터 하드웨어",
           "relation": "speculative",
           "reason": "암호를 깨는 쪽의 진척이 곧 재료가 되는 테마 연결로, 회사의 공식 발표 근거는 없음"
@@ -254,6 +257,7 @@
           "ticker": "356680.KQ",
           "name": "엑스게이트",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "양자내성 VPN·암호모듈 보안장비",
           "relation": "speculative",
           "reason": "국내 PQC 테마 대표주로 묶이지만 공공·금융 암호 전환 수주 공시는 확인되지 않음"
@@ -262,6 +266,7 @@
           "ticker": "456010.KQ",
           "name": "아이씨티케이",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "PQC 암호 IP를 적용한 보안칩",
           "relation": "speculative",
           "reason": "국내에서 PQC 테마로 가장 먼저 묶이는 종목이나, 이번 발표와 직접 연결되는 공시는 없음"
@@ -270,6 +275,7 @@
           "ticker": "115500.KQ",
           "name": "케이씨에스",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "양자내성 VPN·구간암호화 장비",
           "relation": "speculative",
           "reason": "국가·공공기관 암호 전환 발주가 실적 변수라는 테마 해석이며 근거 공시는 없음"
@@ -278,6 +284,7 @@
           "ticker": "203650.KQ",
           "name": "드림시큐리티",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "양자내성 인증서·전자서명 솔루션",
           "relation": "speculative",
           "reason": "암호 전환의 '인증' 영역을 맡는 테마 연결로, 수주 공시는 확인되지 않음"
@@ -299,6 +306,7 @@
           "ticker": "NVDA",
           "name": "엔비디아",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "AI 가속기(GPU) 공급",
           "relation": "confirmed",
           "reason": "AI 가속기 매출이 공시·실적발표로 확인되는 회사이며, 12.04 7.81% 급락의 당사자"
@@ -307,6 +315,7 @@
           "ticker": "MSFT",
           "name": "마이크로소프트",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "오픈AI 최대 투자사·애저 AI 인프라",
           "relation": "confirmed",
           "reason": "오픈AI 투자와 애저 AI 인프라 사업이 공식 발표·공시로 확인됨"
@@ -315,6 +324,7 @@
           "ticker": "AMZN",
           "name": "아마존",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "앤트로픽 투자사·자체 AI칩",
           "relation": "confirmed",
           "reason": "앤트로픽 대규모 투자와 자체 AI칩 트레이니엄이 공식 발표로 확인됨"
@@ -323,6 +333,7 @@
           "ticker": "000660.KS",
           "name": "SK하이닉스",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "HBM(고대역폭 메모리) 공급",
           "relation": "confirmed",
           "reason": "HBM 양산·매출이 실적발표에서 공식 확인되는 AI 서버 메모리 공급사"
@@ -331,6 +342,7 @@
           "ticker": "005930.KS",
           "name": "삼성전자",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "HBM4·파운드리·AI 서버 메모리",
           "relation": "confirmed",
           "reason": "HBM4와 파운드리 수주, AI 서버용 D램·SSD 공급이 공식 발표로 확인됨"
@@ -339,6 +351,7 @@
           "ticker": "035420.KS",
           "name": "NAVER",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "하이퍼클로바X·AI 데이터센터",
           "relation": "confirmed",
           "reason": "자체 파운데이션 모델과 데이터센터 운영이 공식 발표로 확인됨"
@@ -347,6 +360,7 @@
           "ticker": "018260.KS",
           "name": "삼성에스디에스",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "생성형 AI 플랫폼(패브릭스)·클라우드",
           "relation": "confirmed",
           "reason": "기업용 생성형 AI 플랫폼과 클라우드 데이터센터 사업이 공식 발표로 확인됨"
@@ -367,6 +381,7 @@
           "ticker": "MU",
           "name": "마이크론",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "낸드·D램 메모리 생산",
           "relation": "confirmed",
           "reason": "낸드·D램 사업 부문이 공시로 확인되는 메모리 3강 중 하나"
@@ -375,6 +390,7 @@
           "ticker": "TSM",
           "name": "TSMC",
           "market": "US",
+          "exchange": "NYSE",
           "role": "낸드 컨트롤러·HBM 베이스 다이 위탁생산",
           "relation": "speculative",
           "reason": "메모리·AI 칩이 거쳐 가는 파운드리라는 간접 연결이며, 낸드 공장 철회와의 직접 근거는 없음"
@@ -383,6 +399,7 @@
           "ticker": "AVGO",
           "name": "브로드컴",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "SSD 컨트롤러·커스텀 AI ASIC",
           "relation": "confirmed",
           "reason": "SSD 컨트롤러와 커스텀 AI 반도체가 공식 제품군으로 확인됨"
@@ -391,6 +408,7 @@
           "ticker": "000660.KS",
           "name": "SK하이닉스",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "솔리다임 모회사·낸드 사업",
           "relation": "confirmed",
           "reason": "솔리다임이 SK하이닉스 계열사라는 사실이 보도와 회사 확인으로 드러난 사안의 당사자"
@@ -399,6 +417,7 @@
           "ticker": "005930.KS",
           "name": "삼성전자",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "낸드 점유율 1위 메모리 사업",
           "relation": "confirmed",
           "reason": "낸드·D램 사업 부문이 공시로 확인되는 메모리 1위 사업자"
@@ -407,6 +426,7 @@
           "ticker": "042700.KS",
           "name": "한미반도체",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "HBM·메모리 후공정(TC본더) 장비",
           "relation": "confirmed",
           "reason": "메모리 후공정 장비 공급이 공식 제품·수주 발표로 확인됨"
@@ -415,6 +435,7 @@
           "ticker": "058470.KQ",
           "name": "리노공업",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "메모리·AI칩 테스트 소켓·핀",
           "relation": "confirmed",
           "reason": "반도체 테스트 소켓·핀이 공식 사업으로 확인되는 소모품 공급사"
@@ -436,6 +457,7 @@
           "ticker": "COIN",
           "name": "코인베이스",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "미국 최대 가상자산 거래소",
           "relation": "confirmed",
           "reason": "거래 수수료 수익이 거래량·코인 가격에 직결되는 상장 거래소"
@@ -444,6 +466,7 @@
           "ticker": "MSTR",
           "name": "스트래티지",
           "market": "US",
+          "exchange": "NASDAQ",
           "role": "비트코인 대량 보유 회사",
           "relation": "confirmed",
           "reason": "비트코인 보유량이 공시로 확인되는 보유 법인"
@@ -452,6 +475,7 @@
           "ticker": "041190.KQ",
           "name": "우리기술투자",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "가상자산 거래소 지분 보유 테마",
           "relation": "speculative",
           "reason": "코인 테마 대표주로 거래되지만 이번 급락과 실적의 직접 연결은 공시로 확인되지 않음"
@@ -460,6 +484,7 @@
           "ticker": "003530.KS",
           "name": "한화투자증권",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "가상자산 거래소 지분·수탁 사업 기대",
           "relation": "speculative",
           "reason": "수탁 사업 진출 기대가 붙은 증권주로, 확정된 공시 근거는 없음"
@@ -468,6 +493,7 @@
           "ticker": "112040.KQ",
           "name": "위메이드",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "위믹스(WEMIX) 토큰 발행사",
           "relation": "confirmed",
           "reason": "자체 토큰 발행·가격이 실적과 주가에 직접 영향을 주는 발행사로 확인됨"
@@ -490,6 +516,7 @@
           "ticker": "XOM",
           "name": "엑슨모빌",
           "market": "US",
+          "exchange": "NYSE",
           "role": "메이저 오일·정유",
           "relation": "confirmed",
           "reason": "유가 프리미엄이 실적에 직결되는 메이저 오일 사업자"
@@ -498,6 +525,7 @@
           "ticker": "CVX",
           "name": "셰브론",
           "market": "US",
+          "exchange": "NYSE",
           "role": "정유·탐사 메이저",
           "relation": "confirmed",
           "reason": "정유·탐사 사업이 공시로 확인되는 메이저 오일"
@@ -506,6 +534,7 @@
           "ticker": "LMT",
           "name": "록히드마틴",
           "market": "US",
+          "exchange": "NYSE",
           "role": "미사일·방공 등 방산",
           "relation": "confirmed",
           "reason": "미사일·방공 체계가 공식 사업으로 확인되는 미국 최대 방산사"
@@ -514,6 +543,7 @@
           "ticker": "010950.KS",
           "name": "S-Oil",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "국내 정유·정제마진",
           "relation": "confirmed",
           "reason": "정유 사업과 정제마진이 실적을 좌우하는 국내 정유 3사 중 하나"
@@ -522,6 +552,7 @@
           "ticker": "024060.KQ",
           "name": "흥구석유",
           "market": "KR",
+          "exchange": "KOSDAQ",
           "role": "에너지 테마 소형주",
           "relation": "speculative",
           "reason": "유가 급등락에 민감하게 움직이는 테마 성격이며, 이번 사안과의 사업적 근거는 없음"
@@ -530,6 +561,7 @@
           "ticker": "012450.KS",
           "name": "한화에어로스페이스",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "K9·천무 등 지상방산·항공엔진",
           "relation": "confirmed",
           "reason": "지상 방산과 항공엔진 수주 잔고가 공시·실적으로 확인됨"
@@ -538,6 +570,7 @@
           "ticker": "079550.KS",
           "name": "LIG디펜스앤에어로스페이스",
           "market": "KR",
+          "exchange": "KOSPI",
           "role": "유도무기·방공체계",
           "relation": "confirmed",
           "reason": "유도무기·방공체계가 공식 사업으로 확인되는 방산사"
@@ -549,6 +582,7 @@
     "IBM": {
       "name": "IBM",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 270.61,
@@ -562,6 +596,7 @@
     "PANW": {
       "name": "팔로알토 네트웍스",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 466.61,
@@ -575,6 +610,7 @@
     "IONQ": {
       "name": "아이온큐",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 30.99,
@@ -588,6 +624,7 @@
     "NVDA": {
       "name": "엔비디아",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 138.81,
@@ -601,6 +638,7 @@
     "MSFT": {
       "name": "마이크로소프트",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 450,
@@ -614,6 +652,7 @@
     "AMZN": {
       "name": "아마존",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 254.52,
@@ -627,6 +666,7 @@
     "MU": {
       "name": "마이크론",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 727.08,
@@ -640,6 +680,7 @@
     "TSM": {
       "name": "TSMC",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 358.41,
@@ -653,6 +694,7 @@
     "AVGO": {
       "name": "브로드컴",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 317.18,
@@ -666,6 +708,7 @@
     "COIN": {
       "name": "코인베이스",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 91.32,
@@ -679,6 +722,7 @@
     "MSTR": {
       "name": "스트래티지",
       "market": "US",
+      "exchange": "NASDAQ",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 64.4,
@@ -692,6 +736,7 @@
     "XOM": {
       "name": "엑슨모빌",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 162.3,
@@ -705,6 +750,7 @@
     "CVX": {
       "name": "셰브론",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 212.31,
@@ -718,6 +764,7 @@
     "LMT": {
       "name": "록히드마틴",
       "market": "US",
+      "exchange": "NYSE",
       "currency": "USD",
       "as_of": "2026-12-04",
       "close": 627.11,
@@ -731,6 +778,7 @@
     "356680.KQ": {
       "name": "엑스게이트",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 31650,
@@ -744,6 +792,7 @@
     "456010.KQ": {
       "name": "아이씨티케이",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 33700,
@@ -757,6 +806,7 @@
     "115500.KQ": {
       "name": "케이씨에스",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 13790,
@@ -770,6 +820,7 @@
     "203650.KQ": {
       "name": "드림시큐리티",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 3545,
@@ -783,6 +834,7 @@
     "000660.KS": {
       "name": "SK하이닉스",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 1268000,
@@ -796,6 +848,7 @@
     "005930.KS": {
       "name": "삼성전자",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 190900,
@@ -809,6 +862,7 @@
     "035420.KS": {
       "name": "NAVER",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 162600,
@@ -822,6 +876,7 @@
     "018260.KS": {
       "name": "삼성에스디에스",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 239500,
@@ -835,6 +890,7 @@
     "042700.KS": {
       "name": "한미반도체",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 170200,
@@ -848,6 +904,7 @@
     "058470.KQ": {
       "name": "리노공업",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 53300,
@@ -861,6 +918,7 @@
     "041190.KQ": {
       "name": "우리기술투자",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 4105,
@@ -874,6 +932,7 @@
     "003530.KS": {
       "name": "한화투자증권",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 3775,
@@ -887,6 +946,7 @@
     "112040.KQ": {
       "name": "위메이드",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 14620,
@@ -900,6 +960,7 @@
     "010950.KS": {
       "name": "S-Oil",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 99800,
@@ -913,6 +974,7 @@
     "024060.KQ": {
       "name": "흥구석유",
       "market": "KR",
+      "exchange": "KOSDAQ",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 9830,
@@ -926,6 +988,7 @@
     "012450.KS": {
       "name": "한화에어로스페이스",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 728000,
@@ -939,6 +1002,7 @@
     "079550.KS": {
       "name": "LIG디펜스앤에어로스페이스",
       "market": "KR",
+      "exchange": "KOSPI",
       "currency": "KRW",
       "as_of": "2026-12-04",
       "close": 455000,

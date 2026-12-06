@@ -1,6 +1,7 @@
 {
   "ticker": "041190.KQ",
   "name": "우리기술투자",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

@@ -1,6 +1,7 @@
 {
   "ticker": "203650.KQ",
   "name": "드림시큐리티",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

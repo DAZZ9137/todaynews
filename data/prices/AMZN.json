@@ -1,6 +1,7 @@
 {
   "ticker": "AMZN",
   "name": "아마존",
+  "exchange": "NASDAQ",
   "currency": "USD",
   "as_of": "2026-12-04",
   "adjusted": true,

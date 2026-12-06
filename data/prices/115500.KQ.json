@@ -1,6 +1,7 @@
 {
   "ticker": "115500.KQ",
   "name": "케이씨에스",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

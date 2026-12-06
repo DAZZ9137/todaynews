@@ -1,6 +1,7 @@
 {
   "ticker": "018260.KS",
   "name": "삼성에스디에스",
+  "exchange": "KOSPI",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

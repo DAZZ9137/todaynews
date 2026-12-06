@@ -1,6 +1,7 @@
 {
   "ticker": "MU",
   "name": "마이크론",
+  "exchange": "NASDAQ",
   "currency": "USD",
   "as_of": "2026-12-04",
   "adjusted": true,

@@ -1,6 +1,7 @@
 {
   "ticker": "112040.KQ",
   "name": "위메이드",
+  "exchange": "KOSDAQ",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,

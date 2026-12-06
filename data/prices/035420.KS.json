@@ -1,6 +1,7 @@
 {
   "ticker": "035420.KS",
   "name": "NAVER",
+  "exchange": "KOSPI",
   "currency": "KRW",
   "as_of": "2026-12-04",
   "adjusted": true,
