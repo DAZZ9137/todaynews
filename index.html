@@ -32,12 +32,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .thm{position:relative;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .thm .tip{position:absolute;right:0;top:38px;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 7px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .thm .tip.on{opacity:1}
-@media(max-width:520px){.mast .top{grid-template-columns:1fr auto}.dnav{grid-column:1/-1;grid-row:2}.mast h1{font-size:20px}}
+@media(max-width:520px){.mast .top{grid-template-columns:1fr auto}.dnav{grid-column:1/-1;grid-row:2}.mast h1{font-size:20px}.dnav .nb{width:44px;height:44px}.dnav .nb svg{width:17px;height:21px}.dnav .dt{font-size:18px}.dnav .today{margin-left:16px;padding:5px 14px;font-size:14px}}
 .dnav{display:flex;align-items:center;gap:2px;white-space:nowrap}
-.dnav .nb{width:28px;height:28px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.dnav .nb{width:36px;height:36px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .dnav .nb:disabled{opacity:.25;cursor:default}
-.dnav .dt{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 2px}
-.dnav .today{margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--ink);background:var(--sf);font-size:12px;font-weight:600}
+.dnav .nb svg{width:14px;height:17px}
+.dnav .dt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 2px}
+.dnav .today{margin-left:18px;padding:4px 12px;border-radius:999px;border:1px solid var(--ink);background:var(--sf);font-size:13px;font-weight:600}
 .dnav .today:disabled{border-color:var(--line);color:var(--ink3);cursor:default}
 .mast h1{margin:0;font:700 22px/1.2 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;letter-spacing:-.02em;white-space:nowrap}
 .mast .row{display:flex;justify-content:center;gap:8px;font-size:11px;color:var(--ink2);margin-top:4px;white-space:nowrap}
