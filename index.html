@@ -16,9 +16,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Got
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .tboxes{margin-top:12px}
+@media(min-width:600px){.tboxes{column-count:2;column-gap:16px}}
 @media(min-width:1000px){
 .wrap{max-width:1240px;padding:0 24px 48px}
-.tboxes{column-count:2;column-gap:20px}
+.tboxes{column-gap:20px}
 .kwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
 .kwgrid>.a{grid-column:2}
 .kwgrid>.g{grid-column:1;grid-row:1/span 3;position:sticky;top:112px}
