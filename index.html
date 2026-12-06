@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아침 빅뉴스 보드 v0.2.2</title>
-<meta name="app-version" content="0.2.2">
+<title>아침 빅뉴스 보드 v0.2.3</title>
+<meta name="app-version" content="0.2.3">
 <link rel="icon" href="data:,">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:#f4f5f7;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+:root{color-scheme:light dark;--bg:#f4f5f7;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--tb:#f8f9fb;--tbd:#e3e6eb;--tbt:#6a707a;--ta:#e8eef6;--tad:#bccbdd;--tat:#27425f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--tb:#161a1f;--tbd:#262c34;--tbt:#98a0ab;--ta:#1e2a39;--tad:#34506f;--tat:#b8d0ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--tb:#161a1f;--tbd:#262c34;--tbt:#98a0ab;--ta:#1e2a39;--tad:#34506f;--tat:#b8d0ea}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -48,12 +48,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
 .tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
-.tabs button{flex:1;padding:0 6px;background:var(--sf);border:1px solid var(--line);border-radius:10px;color:var(--ink2);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button{flex:1;padding:0 6px;background:var(--tb);border:1px solid var(--tbd);border-radius:10px;color:var(--tbt);font-weight:500}
 .kwbar{position:sticky;top:58px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:9px 0;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .kwbar::-webkit-scrollbar{display:none}
 .kwbar .chip{flex:none}
-.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}
-.tabs button.on .asof{color:inherit;opacity:.7}
+.tabs button.on{background:var(--ta);border-color:var(--tad);color:var(--tat);font-weight:700}
+.tabs button.on .asof{color:inherit;opacity:.75}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--ink2);font-size:13px}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
@@ -144,7 +144,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.2';
+const APP_VERSION='0.2.3';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
 const PER=['1W','1M','6M','1Y','3Y'];
