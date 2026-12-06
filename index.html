@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아침 빅뉴스 보드 v0.2.5</title>
-<meta name="app-version" content="0.2.5">
-<link rel="icon" href="data:,">
+<title>아침 빅뉴스 보드 v0.2.6</title>
+<meta name="app-version" content="0.2.6">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#243a54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="빅뉴스">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--tb:#f8f9fb;--tbd:#e3e6eb;--tbt:#6a707a;--ta:#e8eef6;--tad:#bccbdd;--tat:#27425f}
@@ -146,8 +152,9 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.5';
+const APP_VERSION='0.2.6';
 document.getElementById('ver').textContent='v'+APP_VERSION;
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
 const PER=['1W','1M','6M','1Y','3Y'];
 const isBar=p=>p==='1W'||p==='1M';
