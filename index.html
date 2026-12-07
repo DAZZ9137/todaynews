@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.4.4">
+<meta name="app-version" content="0.4.5">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
 .tabs .ns{flex:none;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--tbd);border-radius:10px;background:var(--tb);color:var(--ng);text-decoration:none;font-size:10.5px;font-weight:600;line-height:1}
 .tabs .ns:active{opacity:.7}
-.tabs .ns.sv{color:var(--sv)}
+.tabs .ns.sv img{border-radius:8px;display:block}
 @media(max-width:400px){.tabs .ns{width:42px}.tabs button .ti{display:none}}
 @media(max-width:320px){.tabs{gap:5px}.tabs .ns{width:32px}.tabs .ns span{display:none}.tabs button{font-size:12px;padding:0 2px}.tabs .asof{display:none}}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
@@ -175,7 +175,7 @@ details td:first-child,details th:first-child{text-align:left}
   </header>
   <div id="bn"></div>
   <nav class="tabs" role="tablist">
-    <a class="ns sv" href="https://www.saveticker.com/news" target="_blank" rel="noopener noreferrer" aria-label="SAVE 뉴스 열기(새 창)" title="SAVE 뉴스 바로가기"><svg width="20" height="20" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h20a2 2 0 0 1 2 2v26l-12-8-12 8V7a2 2 0 0 1 2-2z"/><path d="M13 13h12M13 19h8"/></svg><span>SAVE</span></a>
+    <a class="ns sv" href="https://www.saveticker.com/news" target="_blank" rel="noopener noreferrer" aria-label="SAVE 뉴스 열기(새 창)" title="SAVE 뉴스 바로가기"><img src="save-icon.png" width="30" height="30" alt=""></a>
     <button role="tab" data-act="tab" data-v="news" id="tn"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="26" height="24" rx="3"/><path d="M11 13h10M11 18h16M11 23h16"/><path d="M25 12.5l1.2 1.2 2.3-2.4" stroke="#d93a37"/></svg>뉴스 지면</button>
     <button role="tab" data-act="tab" data-v="kw" id="tk"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27l7-9 6 5 6-12 5 8 6-4"/><path d="M4 33h30"/></svg>키워드 관련주<small class="asof" id="asof"></small></button>
     <a class="ns" href="https://finance.naver.com/" target="_blank" rel="noopener noreferrer" aria-label="네이버증권 열기(새 창)" title="네이버증권 바로가기"><svg width="20" height="20" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="30" height="30" rx="7"/><path d="M10 25l6-7 5 4 7-9"/><path d="M23 13h5v5"/></svg><span>증권</span></a>
@@ -184,9 +184,9 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.4.4';
+const APP_VERSION='0.4.5';
 document.getElementById('ver').textContent='v'+APP_VERSION;
-(function(){const a=document.querySelector('.ns');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
+(function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
 const PER=['1W','1M','6M','1Y','3Y'];
