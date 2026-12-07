@@ -1054,88 +1054,48 @@
     }
   },
   "market": {
-    "as_of": "2026-12-08T00:29:58+09:00",
+    "as_of": "2026-12-08T00:43:27+09:00",
     "source": "Yahoo Finance, KRXVIZ (한국투자증권 Open API), Investing.com",
     "us": [
       {
         "id": "QQQ",
-        "name": "나스닥100",
-        "value": 646.44,
-        "change": -7.97,
-        "change_pct": -1.22,
+        "name": "나스닥종합",
+        "value": 23893.77,
+        "change": -292.9,
+        "change_pct": -1.21,
         "source": "Yahoo Finance"
       },
       {
         "id": "SPY",
         "name": "S&P500",
-        "value": 723.77,
-        "change": -4.31,
-        "change_pct": -0.59,
+        "value": 7241.64,
+        "change": -55.46,
+        "change_pct": -0.76,
         "source": "Yahoo Finance"
       },
       {
         "id": "DIA",
         "name": "다우존스",
-        "value": 506.94,
-        "change": -0.62,
-        "change_pct": -0.12,
+        "value": 50610.06,
+        "change": -150.76,
+        "change_pct": -0.3,
         "source": "Yahoo Finance"
       },
       {
         "id": "IWM",
         "name": "러셀2000",
-        "value": 273.8,
-        "change": -2.0,
-        "change_pct": -0.73,
+        "value": 2752.27,
+        "change": -20.63,
+        "change_pct": -0.74,
         "source": "Yahoo Finance"
       },
       {
         "id": "SOXX",
         "name": "필라델피아반도체",
-        "value": 132.05,
-        "change": -5.55,
-        "change_pct": -4.03,
+        "value": 9003.25,
+        "change": -359.24,
+        "change_pct": -3.84,
         "source": "Yahoo Finance"
-      },
-      {
-        "id": "GLD",
-        "name": "금",
-        "value": 345.39,
-        "change": -1.52,
-        "change_pct": -0.44,
-        "source": "Yahoo Finance"
-      },
-      {
-        "id": "SLV",
-        "name": "은",
-        "value": 40.68,
-        "change": -1.04,
-        "change_pct": -2.49,
-        "source": "Yahoo Finance"
-      },
-      {
-        "id": "BTCUSDT.P",
-        "name": "비트코인 선물",
-        "value": 47020.95,
-        "change": 646.34,
-        "change_pct": 1.39,
-        "source": "Yahoo Finance"
-      },
-      {
-        "id": "ETHUSDT.P",
-        "name": "이더리움 선물",
-        "value": 1453.24,
-        "change": 18.16,
-        "change_pct": 1.27,
-        "source": "Yahoo Finance"
-      },
-      {
-        "id": "KOSPI200_NIGHT",
-        "name": "코스피 야간선물",
-        "value": 796.4,
-        "change": -10.4,
-        "change_pct": -1.29,
-        "source": "KRXVIZ (한국투자증권 Open API)"
       }
     ],
     "kr": [
@@ -1148,19 +1108,19 @@
         "source": "Yahoo Finance"
       },
       {
-        "id": "KOSDAQ",
-        "name": "코스닥",
-        "value": 707.27,
-        "change": -4.12,
-        "change_pct": -0.58,
-        "source": "Yahoo Finance"
-      },
-      {
         "id": "KOSPI200",
         "name": "코스피200",
         "value": 807.24,
         "change": -5.41,
         "change_pct": -0.67,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "KOSDAQ",
+        "name": "코스닥",
+        "value": 707.27,
+        "change": -4.12,
+        "change_pct": -0.58,
         "source": "Yahoo Finance"
       },
       {
@@ -1174,10 +1134,44 @@
       {
         "id": "KOSPI200_NIGHT",
         "name": "코스피 야간선물",
-        "value": 796.4,
-        "change": -10.4,
-        "change_pct": -1.29,
+        "value": 799.3,
+        "change": -7.5,
+        "change_pct": -0.93,
         "source": "KRXVIZ (한국투자증권 Open API)"
+      }
+    ],
+    "etc": [
+      {
+        "id": "GLD",
+        "name": "금 선물",
+        "value": 3799.9,
+        "change": 16.61,
+        "change_pct": 0.44,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "SLV",
+        "name": "은 선물",
+        "value": 45.24,
+        "change": -0.88,
+        "change_pct": -1.91,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "BTCUSDT.P",
+        "name": "비트코인",
+        "value": 47657.58,
+        "change": 1283.18,
+        "change_pct": 2.77,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "ETHUSDT.P",
+        "name": "이더리움",
+        "value": 1474.3,
+        "change": 39.22,
+        "change_pct": 2.73,
+        "source": "Yahoo Finance"
       }
     ]
   }
