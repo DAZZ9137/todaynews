@@ -1052,5 +1052,133 @@
         "3Y": 361.46
       }
     }
+  },
+  "market": {
+    "as_of": "2026-12-08T00:29:58+09:00",
+    "source": "Yahoo Finance, KRXVIZ (한국투자증권 Open API), Investing.com",
+    "us": [
+      {
+        "id": "QQQ",
+        "name": "나스닥100",
+        "value": 646.44,
+        "change": -7.97,
+        "change_pct": -1.22,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "SPY",
+        "name": "S&P500",
+        "value": 723.77,
+        "change": -4.31,
+        "change_pct": -0.59,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "DIA",
+        "name": "다우존스",
+        "value": 506.94,
+        "change": -0.62,
+        "change_pct": -0.12,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "IWM",
+        "name": "러셀2000",
+        "value": 273.8,
+        "change": -2.0,
+        "change_pct": -0.73,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "SOXX",
+        "name": "필라델피아반도체",
+        "value": 132.05,
+        "change": -5.55,
+        "change_pct": -4.03,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "GLD",
+        "name": "금",
+        "value": 345.39,
+        "change": -1.52,
+        "change_pct": -0.44,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "SLV",
+        "name": "은",
+        "value": 40.68,
+        "change": -1.04,
+        "change_pct": -2.49,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "BTCUSDT.P",
+        "name": "비트코인 선물",
+        "value": 47020.95,
+        "change": 646.34,
+        "change_pct": 1.39,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "ETHUSDT.P",
+        "name": "이더리움 선물",
+        "value": 1453.24,
+        "change": 18.16,
+        "change_pct": 1.27,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "KOSPI200_NIGHT",
+        "name": "코스피 야간선물",
+        "value": 796.4,
+        "change": -10.4,
+        "change_pct": -1.29,
+        "source": "KRXVIZ (한국투자증권 Open API)"
+      }
+    ],
+    "kr": [
+      {
+        "id": "KOSPI",
+        "name": "코스피",
+        "value": 5223.94,
+        "change": -17.61,
+        "change_pct": -0.34,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "KOSDAQ",
+        "name": "코스닥",
+        "value": 707.27,
+        "change": -4.12,
+        "change_pct": -0.58,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "KOSPI200",
+        "name": "코스피200",
+        "value": 807.24,
+        "change": -5.41,
+        "change_pct": -0.67,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "KOSDAQ150",
+        "name": "코스닥150",
+        "value": 1155.87,
+        "change": -15.41,
+        "change_pct": -1.32,
+        "source": "Investing.com"
+      },
+      {
+        "id": "KOSPI200_NIGHT",
+        "name": "코스피 야간선물",
+        "value": 796.4,
+        "change": -10.4,
+        "change_pct": -1.29,
+        "source": "KRXVIZ (한국투자증권 Open API)"
+      }
+    ]
   }
 }
