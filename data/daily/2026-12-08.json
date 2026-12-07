@@ -1069,14 +1069,14 @@
     }
   },
   "market": {
-    "as_of": "2026-12-08T06:07:36+09:00",
-    "source": "Yahoo Finance, KRXVIZ (한국투자증권 Open API), Investing.com",
+    "as_of": "2026-12-08T08:38:27+09:00",
+    "source": "Yahoo Finance, Investing.com, KRXVIZ(한국투자증권 데이터)",
     "us": [
       {
         "id": "^NDX",
         "name": "나스닥100",
         "value": 26454.18,
-        "change": -441.08,
+        "change": -441.09,
         "change_pct": -1.64,
         "source": "Yahoo Finance"
       },
@@ -1099,9 +1099,9 @@
       {
         "id": "^RUT",
         "name": "러셀2000",
-        "value": 2722.68,
-        "change": -50.23,
-        "change_pct": -1.81,
+        "value": 2725.26,
+        "change": -47.65,
+        "change_pct": -1.72,
         "source": "Yahoo Finance"
       },
       {
@@ -1110,6 +1110,22 @@
         "value": 8991.85,
         "change": -370.66,
         "change_pct": -3.96,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "^VIX",
+        "name": "변동성(VIX)",
+        "value": 23.26,
+        "change": 1.59,
+        "change_pct": 7.34,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "^TNX",
+        "name": "미 국채10년",
+        "value": 5.004,
+        "change": -0.018,
+        "change_pct": -0.36,
         "source": "Yahoo Finance"
       }
     ],
@@ -1144,7 +1160,7 @@
         "value": 1155.87,
         "change": -15.41,
         "change_pct": -1.32,
-        "source": "Investing.com"
+        "source": "Investing.com KQ150 지수 (닫음 07/12, 12/7 종가)"
       },
       {
         "id": "KOSPI200_NIGHT",
@@ -1152,41 +1168,89 @@
         "value": 797.9,
         "change": -8.9,
         "change_pct": -1.1,
-        "source": "KRXVIZ (한국투자증권 Open API)"
+        "source": "KRXVIZ(한국투자증권 데이터) · 12/7 야간장 최종 체결 06:00"
+      },
+      {
+        "id": "USDKRW=X",
+        "name": "원/달러",
+        "value": 1312.36,
+        "change": -5.72,
+        "change_pct": -0.43,
+        "source": "Yahoo Finance"
+      },
+      {
+        "id": "DX-Y.NYB",
+        "name": "달러인덱스",
+        "value": 104.67,
+        "change": -0.23,
+        "change_pct": -0.22,
+        "source": "Yahoo Finance"
       }
     ],
     "etc": [
       {
-        "id": "GC=F",
-        "name": "금 선물",
-        "value": 3804.4,
-        "change": 21.11,
-        "change_pct": 0.56,
-        "source": "Yahoo Finance"
-      },
-      {
-        "id": "SI=F",
-        "name": "은 선물",
-        "value": 45.44,
-        "change": -0.68,
-        "change_pct": -1.48,
-        "source": "Yahoo Finance"
-      },
-      {
         "id": "BTCUSDT.P",
         "name": "비트코인",
-        "value": 47634.84,
-        "change": 1141.41,
-        "change_pct": 2.45,
-        "source": "Yahoo Finance"
+        "value": 47787.33,
+        "change": 1396.82,
+        "change_pct": 3.01,
+        "source": "Yahoo Finance (24시간)"
       },
       {
         "id": "ETHUSDT.P",
         "name": "이더리움",
-        "value": 1453.21,
-        "change": 13.59,
-        "change_pct": 0.94,
+        "value": 1452.95,
+        "change": 22.13,
+        "change_pct": 1.55,
+        "source": "Yahoo Finance (24시간)"
+      },
+      {
+        "id": "EURKRW=X",
+        "name": "유로(EUR)",
+        "value": 1426.1,
+        "change": -0.3,
+        "change_pct": -0.02,
         "source": "Yahoo Finance"
+      },
+      {
+        "id": "JPYKRW=X",
+        "name": "엔(100엔)",
+        "value": 816.5,
+        "change": -1.5,
+        "change_pct": -0.18,
+        "source": "Yahoo Finance (JPY/KRW ×100)"
+      },
+      {
+        "id": "CL=F",
+        "name": "WTI",
+        "value": 81.24,
+        "change": -1.91,
+        "change_pct": -2.3,
+        "source": "Investing.com 2027년 1월물 · 12/7 정산가"
+      },
+      {
+        "id": "BZ=F",
+        "name": "브렌트유",
+        "value": 89.47,
+        "change": -2.16,
+        "change_pct": -2.36,
+        "source": "Investing.com 2027년 2월물 · 12/7 정산가"
+      },
+      {
+        "id": "GC=F",
+        "name": "금",
+        "value": 3805.5,
+        "change": 22.2,
+        "change_pct": 0.59,
+        "source": "Investing.com 2027년 2월물 · 12/7 정산가"
+      },
+      {
+        "id": "SI=F",
+        "name": "은",
+        "value": 45.45,
+        "change": -0.23,
+        "change_pct": -0.5,
+        "source": "Investing.com 2027년 3월물 · 12/7 정산가"
       }
     ]
   }
