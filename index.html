@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.4.5">
+<meta name="app-version" content="0.5.0">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -76,16 +76,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mkt{margin:10px 0 2px;border:1px solid var(--line);border-radius:8px;background:var(--sf);padding:6px 8px 4px}
 .mkt .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink3);padding:0 2px 2px}
 .mkt .mh b{font-weight:600;color:var(--ink2)}
-.mkt .mgrid{display:grid;grid-template-columns:14px repeat(5,minmax(84px,1fr)) auto repeat(2,minmax(84px,1fr));gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.mkt .mgrid{display:grid;grid-template-columns:14px repeat(7,minmax(84px,1fr)) auto repeat(4,minmax(84px,1fr));gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .mkt .mgrid::-webkit-scrollbar{display:none}
-.mkt .ml{position:sticky;left:0;z-index:1;background:var(--sf);width:14px;justify-self:start;box-shadow:4px 0 0 var(--sf);white-space:nowrap;align-self:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3)}
+.mkt .ml{position:sticky;left:0;z-index:2;background:var(--sf);width:14px;justify-self:start;box-shadow:4px 0 0 var(--sf);white-space:nowrap;align-self:stretch;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3)}
 .mkt .mc{flex:none;min-width:84px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent);line-height:1.25}
 .mkt .mg{white-space:nowrap;align-self:center;justify-self:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3);padding:0 0 0 5px;margin-left:3px;border-left:1px solid var(--line);height:100%;display:flex;align-items:center}
 .mkt .mn{font-size:11px;color:var(--ink2);white-space:nowrap}
 .mkt .mn em{font-style:normal;font-size:9.5px;color:var(--ink3);margin-left:3px}
 .mkt .mp{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mkt .mv{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
-@media(min-width:1000px){.mkt .mgrid{grid-template-columns:14px repeat(5,minmax(104px,1fr)) auto repeat(2,minmax(104px,1fr))}}
+@media(min-width:1000px){.mkt .mgrid{grid-template-columns:14px repeat(7,minmax(104px,1fr)) auto repeat(4,minmax(104px,1fr))}}
 .kwbar{position:sticky;top:58px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:9px 0;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .kwbar::-webkit-scrollbar{display:none}
 .kwbar .chip{flex:none}
@@ -184,7 +184,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.4.5';
+const APP_VERSION='0.5.0';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -252,19 +252,19 @@ function mktView(){
   const all=[].concat(M.us||[],M.kr||[]),by={};all.forEach(x=>{if(!by[x.id])by[x.id]=x});
   const NM={QQQ:'나스닥','^NDX':'나스닥',SOXX:'필라반도체','^SOX':'필라반도체',GLD:'금','GC=F':'금',SLV:'은','SI=F':'은','BTCUSDT.P':'비트코인','ETHUSDT.P':'이더리움'},ETF=/^(QQQ|SPY|DIA|IWM|SOXX|GLD|SLV)$/;
   const G=[['미국',['QQQ','SPY','DIA','IWM','SOXX']],['한국',['KOSPI','KOSPI200','KOSDAQ','KOSDAQ150','KOSPI200_NIGHT']],['기타',['GLD','SLV','BTCUSDT.P','ETHUSDT.P']]];
-  const nf=v=>v==null?'-':v.toLocaleString('ko-KR',{maximumFractionDigits:0});
+  const nf=(v,d)=>v==null?'-':(d!=null?v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):v>=100?v.toLocaleString('ko-KR',{maximumFractionDigits:0}):v.toLocaleString('ko-KR',{minimumFractionDigits:v>=10?1:2,maximumFractionDigits:v>=10?1:2}));
   const cell=x=>{const p=x.change_pct,c=p==null||p===0?'na':(p>0?'up':'dn');
-    return '<div class="mc" title="'+esc(x.source||'')+'"><div class="mn">'+esc(NM[x.id]||x.name)+'</div><div class="mp '+c+'">'+(p==null?'-':(p>0?'▲ ':(p<0?'▼ ':''))+Math.abs(p).toFixed(2)+'%')+'</div><div class="mv">'+(ETF.test(x.id)?esc(x.id):nf(x.value))+'</div></div>'};
+    return '<div class="mc" title="'+esc(x.source||'')+'"><div class="mn">'+esc(NM[x.id]||x.name)+'</div><div class="mp '+c+'">'+(p==null?'-':(p>0?'▲ ':(p<0?'▼ ':''))+Math.abs(p).toFixed(2)+'%')+'</div><div class="mv">'+(ETF.test(x.id)?esc(x.id):nf(x.value,x.id==='DX-Y.NYB'?1:null))+'</div></div>'};
   const at=(x,r,c)=>x?cell(x).replace('<div class="mc"','<div class="mc" style="grid-row:'+r+';grid-column:'+c+'"'):'';
   const lab=(t,r,c,sp)=>'<span class="'+(c===1?'ml':'mg')+'" style="grid-row:'+r+(sp?'/span 2':'')+';grid-column:'+c+'">'+t+'</span>';
   const pick=ids=>ids.map(i=>by[i]).filter(Boolean);
   const kr=M.etc&&M.kr?M.kr.slice():pick(G[1][1]),krIds={};kr.forEach(x=>krIds[x.id]=1);
   const us=M.etc?(M.us||[]).filter(x=>!krIds[x.id]):pick(G[0][1]),etc=M.etc||pick(G[2][1]);
   let rows='';
-  us.slice(0,5).forEach((x,k)=>rows+=at(x,1,k+2));
-  kr.slice(0,5).forEach((x,k)=>rows+=at(x,2,k+2));
-  etc.slice(0,4).forEach((x,k)=>rows+=at(x,k<2?1:2,8+k%2));
-  rows=(rows?lab('미국',1,1)+lab('한국',2,1)+(etc.length?lab('기타',1,7,true):'')+rows:'');
+  us.slice(0,7).forEach((x,k)=>rows+=at(x,1,k+2));
+  kr.slice(0,7).forEach((x,k)=>rows+=at(x,2,k+2));
+  etc.slice(0,8).forEach((x,k)=>rows+=at(x,k<4?1:2,10+k%4));
+  rows=(rows?lab('미국',1,1)+lab('한국',2,1)+(etc.length?lab('기타',1,9,true):'')+rows:'');
   if(rows)rows='<div class="mgrid">'+rows+'</div>';
   if(!rows)return '';
   const t=M.as_of?(M.as_of.slice(5,10)+' '+M.as_of.slice(11,16)+' 기준'):'';
