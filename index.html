@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.2.9">
+<meta name="app-version" content="0.3.0">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,14 +41,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme=dark] .i-sun,:root:not([data-theme=dark]) .i-moon{display:none}
 .thm .tt{position:absolute;right:0;top:38px;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 7px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .thm .tt.on{opacity:1}
-@media(max-width:520px){.mast .top{grid-template-columns:1fr auto}.dnav{grid-column:1/-1;grid-row:2}.mast h1{font-size:20px}.dnav .nb{width:44px;height:44px}.dnav .nb svg{width:17px;height:21px}.dnav .dt{font-size:18px}.dnav .today{margin-left:16px;padding:5px 14px;font-size:14px}}
+@media(max-width:520px){.mast .top{grid-template-columns:1fr auto}.dnav{grid-column:1/-1;grid-row:2}.mast h1{font-size:20px}.dnav .nb{width:44px;height:44px}.dnav .nb svg{width:17px;height:21px}.dnav .dt{font-size:18px}.dnav .lb{font-size:12px}}
+@media(max-width:400px){.dnav .ng{flex-direction:column;gap:0}.dnav .ng .lb{order:2;font-size:11px}.dnav .nb{height:38px}}
 .dnav{display:flex;align-items:center;gap:2px;white-space:nowrap}
 .dnav .nb{width:36px;height:36px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
 .dnav .nb:disabled{opacity:.25;cursor:default}
 .dnav .nb svg{width:14px;height:17px}
 .dnav .dt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 2px}
-.dnav .today{margin-left:18px;padding:4px 12px;border-radius:999px;border:1px solid var(--ink);background:var(--bt);font-size:13px;font-weight:600}
-.dnav .today:disabled{border-color:var(--line);color:var(--ink3);cursor:default}
+.dnav .ng{display:flex;align-items:center;gap:0}
+.dnav .lb{border:0;background:none;padding:0 2px;font-size:11px;line-height:1.2;color:var(--ink3);opacity:.6;white-space:nowrap}
+.dnav .lb.on{color:var(--ink);opacity:1;font-weight:700}
+.dnav button.lb{cursor:pointer}
+.dnav button.lb.on{cursor:default}
 .mast h1{margin:0;font:700 22px/1.2 "Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;letter-spacing:-.02em;white-space:nowrap}
 .mast .row{display:flex;justify-content:center;gap:8px;font-size:11px;color:var(--ink2);margin-top:4px;white-space:nowrap}
 .mast select{font:inherit;font-size:11px;background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:1px 2px}
@@ -159,7 +163,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.2.9';
+const APP_VERSION='0.3.0';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
@@ -194,7 +198,7 @@ function head(){
   const first=Object.values(D.stocks)[0];
   const i=IDX.indexOf(D.date),older=(i>=0&&i<IDX.length-1)?IDX[i+1]:null,newer=i>0?IDX[i-1]:null,isLatest=(i<=0);
   const tri=(d)=>'<svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="'+(d==='l'?'M9 1L2 6l7 5z':'M1 1l7 5-7 5z')+'" fill="currentColor"/></svg>';
-  $('#dnav').innerHTML='<button class="nb" data-act="day" data-v="'+(older||'')+'" aria-label="이전 날짜"'+(older?'':' disabled')+'>'+tri('l')+'</button><span class="dt">'+esc(D.date)+'('+wd(D.date)+')</span><button class="nb" data-act="day" data-v="'+(newer||'')+'" aria-label="다음 날짜"'+(newer?'':' disabled')+'>'+tri('r')+'</button><button class="today" data-act="day" data-v=""'+(isLatest?' disabled':'')+'>Today</button>';
+  $('#dnav').innerHTML='<span class="ng"><span class="lb'+(isLatest?'':' on')+'">지난뉴스</span><button class="nb" data-act="day" data-v="'+(older||'')+'" aria-label="이전 날짜"'+(older?'':' disabled')+'>'+tri('l')+'</button></span><span class="dt">'+esc(D.date)+'('+wd(D.date)+')</span><span class="ng"><button class="nb" data-act="day" data-v="'+(newer||'')+'" aria-label="다음 날짜"'+(newer?'':' disabled')+'>'+tri('r')+'</button><button class="lb'+(isLatest?' on':'')+'" data-act="day" data-v="" aria-label="최신뉴스로 이동">최신뉴스</button></span>';
   $('#asof').textContent=first&&first.as_of?'('+first.as_of.slice(5)+' 시세)':'';
   let b='';
   if(!window.__EMBED__){
