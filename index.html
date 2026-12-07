@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.4.1">
+<meta name="app-version" content="0.4.2">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="빅뉴스">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
-:root{--bg:#f4f5f7;--bt:#fff;--btl:#d9dde2;--bs:#16181d;--bst:#fff;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--tb:#f8f9fb;--tbd:#e3e6eb;--tbt:#6a707a;--ta:#e8eef6;--tad:#bccbdd;--tat:#27425f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bt:#272c34;--btl:#4a525e;--bs:#2563eb;--bst:#fff;--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--tb:#272c34;--tbd:#4a525e;--tbt:#c3c9d2;--ta:#2563eb;--tad:#2563eb;--tat:#fff}
+:root{--ng:#169a52;--bg:#f4f5f7;--bt:#fff;--btl:#d9dde2;--bs:#16181d;--bst:#fff;--sf:#fff;--ink:#14171c;--ink2:#5a616b;--ink3:#8a919b;--line:#dfe2e7;--up:#d6322f;--dn:#1f66d1;--ok-bg:#e1f1e6;--ok:#1d6b3a;--wn-bg:#faefd2;--wn:#7a5200;--chip:#e8eaee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--tb:#f8f9fb;--tbd:#e3e6eb;--tbt:#6a707a;--ta:#e8eef6;--tad:#bccbdd;--tat:#27425f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--ng:#4cd08a;--bt:#272c34;--btl:#4a525e;--bs:#2563eb;--bst:#fff;--bg:#101215;--sf:#181b20;--ink:#eceef1;--ink2:#a2a9b3;--ink3:#7b828c;--line:#2a2f37;--up:#ef5b58;--dn:#5b9bf0;--ok-bg:#16331f;--ok:#7fd49a;--wn-bg:#3a2e0f;--wn:#f0c866;--chip:#232830;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--tb:#272c34;--tbd:#4a525e;--tbt:#c3c9d2;--ta:#2563eb;--tad:#2563eb;--tat:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -65,6 +65,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kwgrid{gap:0 40px}
 }
 .tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
+.tabs .ns{flex:none;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--tbd);border-radius:10px;background:var(--tb);color:var(--ng);text-decoration:none;font-size:10.5px;font-weight:600;line-height:1}
+.tabs .ns:active{opacity:.7}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
 .tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
 .tabs button{flex:1;padding:0 6px;background:var(--tb);border:1px solid var(--tbd);border-radius:10px;color:var(--tbt);font-weight:500}
@@ -172,12 +174,13 @@ details td:first-child,details th:first-child{text-align:left}
   <nav class="tabs" role="tablist">
     <button role="tab" data-act="tab" data-v="news" id="tn"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="26" height="24" rx="3"/><path d="M11 13h10M11 18h16M11 23h16"/><path d="M25 12.5l1.2 1.2 2.3-2.4" stroke="#d93a37"/></svg>뉴스 지면</button>
     <button role="tab" data-act="tab" data-v="kw" id="tk"><svg class="ti" width="18" height="18" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27l7-9 6 5 6-12 5 8 6-4"/><path d="M4 33h30"/></svg>키워드 관련주<small class="asof" id="asof"></small></button>
+    <a class="ns" href="https://finance.naver.com/" target="_blank" rel="noopener noreferrer" aria-label="네이버증권 열기(새 창)" title="네이버증권 바로가기"><svg width="20" height="20" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="30" height="30" rx="7"/><path d="M10 25l6-7 5 4 7-9"/><path d="M23 13h5v5"/></svg><span>증권</span></a>
   </nav>
   <main id="view"><div class="empty">불러오는 중</div></main>
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.4.1';
+const APP_VERSION='0.4.2';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 const TOPICS={market:'증시·거시',ai_tech:'AI·테크',geopolitics:'국제·지정학',domestic:'국내·사회',crypto:'가상자산'};
