@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.3">
+<meta name="app-version" content="0.5.4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mkt .mw{grid-column:1/9;display:flex;pointer-events:none}
 .mkt .ml{pointer-events:auto;position:sticky;left:0;z-index:2;background:var(--sf);width:14px;justify-self:start;box-shadow:4px 0 0 var(--sf);white-space:nowrap;align-self:stretch;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3)}
 .mkt .mc{flex:none;min-width:84px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent);line-height:1.25}
-.mkt .mg{white-space:nowrap;align-self:center;justify-self:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3);padding:0 0 0 5px;margin-left:3px;border-left:1px solid var(--line);height:100%;display:flex;align-items:center}
+.mkt .mg{white-space:nowrap;align-self:stretch;justify-self:center;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:1px;font-size:11px;line-height:1;color:var(--ink3);padding:0 0 0 5px;margin-left:3px;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .mkt .mn{font-size:11px;color:var(--ink2);white-space:nowrap}
 .mkt .mn em{font-style:normal;font-size:9.5px;color:var(--ink3);margin-left:3px}
 .mkt .mp{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -202,7 +202,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 책임은 본인에게 있습니다.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.3';
+const APP_VERSION='0.5.4';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -298,7 +298,7 @@ function kwView(){
   h+='<div class="g"><div class="ctl">'+gp('기간',seg('per',PER.map(p=>[p,p]),S.per))+gp('값',seg('val',[['pct','수익률'],['price','종가']],S.val))+'</div>';
   h+='<div class="chartbox"><div class="ct" id="ct"></div><div class="leg" id="leg"></div><div id="cbox"><div class="empty">불러오는 중</div></div><div class="note" id="cnote"></div><div class="pks" id="pks">'+[['국내',k.companies.filter(c=>isKR(c.ticker))],['해외',k.companies.filter(c=>!isKR(c.ticker))]].filter(g=>g[1].length).map(g=>'<div class="pkg"><span class="pkl">'+g[0]+'</span>'+g[1].map(c=>{const col=color(c.ticker);return '<button class="pk'+(col?' on':'')+'" data-act="pick" data-t="'+esc(c.ticker)+'" aria-pressed="'+(col?'true':'false')+'" style="'+(col?'border-color:'+col:'')+'"><i style="'+(col?'background:'+col+';border-color:'+col:'')+'"></i>'+esc(c.name)+'</button>'}).join('')+'</div>').join('')+'</div><details id="tbl"><summary>표로 보기</summary><div id="tblb"></div></details></div></div>';
   h+='<div class="ctl a">'+gp('정렬',seg('sort',[['def','기본'],['ret','수익률순']],S.sort))+'<span class="note" style="margin:0">그래프 아래 종목 아이콘을 눌러 최대 4개까지 표시합니다</span></div>';
-  let cs=k.companies.slice();
+  let cs=k.companies.filter(c=>isKR(c.ticker)).concat(k.companies.filter(c=>!isKR(c.ticker)));
   if(S.sort==='ret'){const g=c=>{const v=D.stocks[c.ticker]&&D.stocks[c.ticker].returns[S.per];return v==null?-1e9:v};cs.sort((a,b)=>g(b)-g(a))}
   h+='<div class="a">'+cs.map(c=>{
     const st=D.stocks[c.ticker]||{returns:{}};const col=color(c.ticker);
