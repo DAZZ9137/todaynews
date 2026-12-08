@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.1">
+<meta name="app-version" content="0.5.2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -82,8 +82,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:400px){.tabs .ns{width:42px}.tabs button .ti{display:none}}
 @media(max-width:320px){.tabs{gap:5px}.tabs .ns{width:32px}.tabs .ns span{display:none}.tabs button{font-size:12px;padding:0 2px}.tabs .asof{display:none}}
 .tabs button .ti{vertical-align:-3px;margin-right:6px}
-.tabs .asof{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:5px;white-space:nowrap}
-.tabs button{flex:1;padding:0 6px;background:var(--tb);border:1px solid var(--tbd);border-radius:10px;color:var(--tbt);font-weight:500}
+.tabs .asof{display:block;font-size:10.5px;font-weight:400;line-height:1.1;color:var(--ink3);margin:1px 0 0;white-space:nowrap}
+.tabs button{flex:1;padding:0 6px;line-height:1.2;background:var(--tb);border:1px solid var(--tbd);border-radius:10px;color:var(--tbt);font-weight:500}
 .mkt{margin:10px 0 2px;border:1px solid var(--line);border-radius:8px;background:var(--sf);padding:6px 8px 4px}
 .mkt .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink3);padding:0 2px 2px}
 .mkt .mh b{font-weight:600;color:var(--ink2)}
@@ -102,7 +102,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kwbar .chip{flex:none}
 .tabs button.on{background:var(--ta);border-color:var(--tad);color:var(--tat);font-weight:700}
 .tabs button.on .asof{color:inherit;opacity:.75}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips{display:flex;flex-wrap:nowrap;gap:5px;margin:12px 0;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .chip{flex:none;white-space:nowrap}
+@media(max-width:640px){.chip{padding:5px 10px;font-size:12.5px}}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--btl);background:var(--bt);color:var(--ink2);font-size:13px}
 .chip.on{background:var(--bs);border-color:var(--bs);color:var(--bst);font-weight:500}
 .tbx{--tbg:var(--chip);--tfg:var(--ink);background:color-mix(in srgb,var(--tfg) 3.5%,var(--sf));border:1px solid color-mix(in srgb,var(--tfg) 14%,transparent);border-radius:10px;padding:0 12px;margin:0 0 14px;break-inside:avoid}
@@ -121,7 +124,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lv.l1 i:nth-child(-n+1){background:#8a8a85}
 .lv.l2 i:nth-child(-n+2){background:#2e9e5b}
 .lv.l3 i{background:#d93a37}
-.mr{text-align:right;font-size:11px;line-height:1.45;color:var(--ink2);white-space:nowrap}
+.mr{display:flex;justify-content:flex-end;gap:6px;min-width:0;max-width:260px;font-size:11px;line-height:1.45;color:var(--ink2);white-space:nowrap}
+.mr .sr{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mr .tm{flex:none;color:var(--ink3)}
+@media(max-width:640px){.th{display:block}.th h3{font-size:15px;line-height:1.38}.mr{justify-content:flex-start;max-width:none;margin-top:3px}}
 .art p{margin:6px 0 8px;color:var(--ink2);font-size:14px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tg{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--sf);border:0;color:var(--ink)}
@@ -195,7 +201,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 전에 원문과 공시를 확인하세요.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.1';
+const APP_VERSION='0.5.2';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -249,7 +255,7 @@ function newsView(){
   const seen=Array.from(new Set(D.news.map(n=>n.topic)));
   const tops=Object.keys(TOPICS).filter(t=>seen.indexOf(t)>=0).concat(seen.filter(t=>!(t in TOPICS)));
   let h='<div class="chips">'+[['all','전체']].concat(tops.map(t=>[t,tname(t)])).map(x=>'<button class="chip'+(x[0]==='all'?'':' tc t-'+esc(x[0]))+(S.topic===x[0]?' on':'')+'" data-act="topic" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>';
-  const art=n=>{const L=lvl(n);return '<article class="art"><div class="th"><h3>'+(L?'<span class="lv l'+L+'" role="img" aria-label="중요도 '+n.importance+'"><i></i><i></i><i></i></span>':'')+esc(n.title)+'</h3><div class="mr">'+esc(n.source)+' · '+esc(hm(n.published_at))+'</div></div><p>'+esc(n.summary)+'</p><div class="tags">'+(n.keyword_ids||[]).map(k=>'<button class="tg" data-act="gokw" data-v="'+esc(k)+'">#'+esc(kwName(k))+'</button>').join('')+'<a class="lnk" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">원문 보기</a></div></article>'};
+  const art=n=>{const L=lvl(n);return '<article class="art"><div class="th"><h3>'+(L?'<span class="lv l'+L+'" role="img" aria-label="중요도 '+n.importance+'"><i></i><i></i><i></i></span>':'')+esc(n.title)+'</h3><div class="mr"><span class="sr">'+esc(n.source)+'</span><span class="tm">'+esc(hm(n.published_at))+'</span></div></div><p>'+esc(n.summary)+'</p><div class="tags">'+(n.keyword_ids||[]).map(k=>'<button class="tg" data-act="gokw" data-v="'+esc(k)+'">#'+esc(kwName(k))+'</button>').join('')+'<a class="lnk" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">원문 보기</a></div></article>'};
   const by=(a,b)=>b.importance-a.importance;
   const box=t=>{const l=D.news.filter(n=>n.topic===t).sort(by);return '<section class="tbx t-'+esc(t)+'"><div class="tbh">'+esc(tname(t))+'<small>'+l.length+'건</small></div>'+l.map(art).join('')+'</section>'};
   h+='<div class="tboxes">';(S.topic==='all'?tops:[S.topic]).forEach(t=>{h+=box(t)});h+='</div>';
@@ -411,8 +417,9 @@ async function updateChart(){
 function render(){
   $('#tn').className=S.view==='news'?'on':'';$('#tk').className=S.view==='kw'?'on':'';
   $('#tn').setAttribute('aria-selected',S.view==='news');$('#tk').setAttribute('aria-selected',S.view==='kw');
-  const ob=$('#kwbar'),sl=ob?ob.scrollLeft:0;
+  const ob=$('#kwbar'),sl=ob?ob.scrollLeft:0,oc=$('.chips'),cl=oc?oc.scrollLeft:0;
   $('#view').innerHTML=S.view==='news'?newsView():kwView();
+  const nc=$('.chips');if(nc){nc.scrollLeft=cl;const on=nc.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nc.scrollLeft)nc.scrollLeft=a-8;else if(b>nc.scrollLeft+nc.clientWidth)nc.scrollLeft=b-nc.clientWidth+8}}
   const nb=$('#kwbar');
   if(nb){nb.scrollLeft=sl;const on=nb.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nb.scrollLeft)nb.scrollLeft=a-8;else if(b>nb.scrollLeft+nb.clientWidth)nb.scrollLeft=b-nb.clientWidth+8}}
   if(S.view==='kw')updateChart();
