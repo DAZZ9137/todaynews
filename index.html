@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.5">
+<meta name="app-version" content="0.5.6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -203,7 +203,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 책임은 본인에게 있습니다.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.5';
+const APP_VERSION='0.5.6';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -299,6 +299,8 @@ function mktView(){
   const pick=ids=>ids.map(i=>by[i]).filter(Boolean);
   const kr=M.etc&&M.kr?M.kr.slice():pick(G[1][1]),krIds={};kr.forEach(x=>krIds[x.id]=1);
   const us=M.etc?(M.us||[]).filter(x=>!krIds[x.id]):pick(G[0][1]),etc=M.etc||pick(G[2][1]);
+  const PO=['^GSPC','SPY','^NDX','QQQ','^SOX','SOXX'],pr=x=>{const i=PO.indexOf(x.id);return i<0?99:i};
+  us.map((x,i)=>[x,i]).sort((a,b)=>pr(a[0])-pr(b[0])||a[1]-b[1]).forEach((e,i)=>us[i]=e[0]);
   let rows='';
   us.slice(0,7).forEach((x,k)=>rows+=at(x,1,k+2));
   kr.slice(0,7).forEach((x,k)=>rows+=at(x,2,k+2));
