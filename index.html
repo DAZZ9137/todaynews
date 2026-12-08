@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.4">
+<meta name="app-version" content="0.5.5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme=dark] .t-market{--tbg:#141b26;--tfg:#8bb8f4}:root[data-theme=dark] .t-ai_tech{--tbg:#1a1826;--tfg:#b3a6f2}:root[data-theme=dark] .t-geopolitics{--tbg:#231a15;--tfg:#f0a97e}:root[data-theme=dark] .t-domestic{--tbg:#141f18;--tfg:#7fd49a}:root[data-theme=dark] .t-crypto{--tbg:#221d11;--tfg:#f0c866}
 .chip.tc{background:color-mix(in srgb,var(--tfg) 4%,var(--sf));color:var(--tfg);border-color:color-mix(in srgb,var(--tfg) 35%,transparent)}
 .chip.tc.on{background:var(--tfg);color:var(--bg);border-color:var(--tfg)}
+.chip.tc.cur:not(.on){background:color-mix(in srgb,var(--tfg) 16%,var(--sf));border-color:var(--tfg);box-shadow:0 0 0 1.5px var(--tfg);font-weight:700}
 .tbh{padding:11px 0 8px;font-size:13px;font-weight:700;color:var(--tfg)}
 .tbh small{font-weight:400;margin-left:6px}
 .art{padding:11px 0;border-top:1px solid color-mix(in srgb,var(--tfg) 22%,transparent)}
@@ -202,7 +203,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 책임은 본인에게 있습니다.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.4';
+const APP_VERSION='0.5.5';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -258,11 +259,31 @@ function newsView(){
   let h='<div class="chips">'+[['all','전체']].concat(tops.map(t=>[t,tname(t)])).map(x=>'<button class="chip'+(x[0]==='all'?'':' tc t-'+esc(x[0]))+(S.topic===x[0]?' on':'')+'" data-act="topic" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>';
   const art=n=>{const L=lvl(n);return '<article class="art"><div class="th"><h3>'+(L?'<span class="lv l'+L+'" role="img" aria-label="중요도 '+n.importance+'"><i></i><i></i><i></i></span>':'')+esc(n.title)+'</h3><div class="mr"><span class="sr">'+esc(n.source)+'</span><span class="tm">'+esc(hm(n.published_at))+'</span></div></div><p>'+esc(n.summary)+'</p><div class="tags">'+(n.keyword_ids||[]).map(k=>'<button class="tg" data-act="gokw" data-v="'+esc(k)+'">#'+esc(kwName(k))+'</button>').join('')+'<a class="lnk" href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener noreferrer">원문 보기</a></div></article>'};
   const by=(a,b)=>b.importance-a.importance;
-  const box=t=>{const l=D.news.filter(n=>n.topic===t).sort(by);return '<section class="tbx t-'+esc(t)+'"><div class="tbh">'+esc(tname(t))+'<small>'+l.length+'건</small></div>'+l.map(art).join('')+'</section>'};
+  const box=t=>{const l=D.news.filter(n=>n.topic===t).sort(by);return '<section class="tbx t-'+esc(t)+'" data-t="'+esc(t)+'"><div class="tbh">'+esc(tname(t))+'<small>'+l.length+'건</small></div>'+l.map(art).join('')+'</section>'};
   h+='<div class="tboxes">';(S.topic==='all'?tops:[S.topic]).forEach(t=>{h+=box(t)});h+='</div>';
   return h;
 }
 
+let SPYT=null,SPYQ=0;
+function spy(force){
+  SPYQ=0;
+  const cs=$('.chips'),tb=$('.tboxes');
+  const clr=()=>{document.querySelectorAll('.chip.cur').forEach(e=>e.classList.remove('cur'));SPYT=null};
+  if(!cs||!tb||S.view!=='news'||S.topic!=='all'||getComputedStyle(tb).columnCount!=='auto'){clr();return}
+  const line=cs.getBoundingClientRect().bottom+8;let cur=null;
+  const bx=document.querySelectorAll('.tbx');bx.forEach(b=>{if(b.getBoundingClientRect().top<=line)cur=b.dataset.t});
+  if(bx.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=bx[bx.length-1].dataset.t;
+  if(cur===SPYT&&!force)return;
+  SPYT=cur;
+  document.querySelectorAll('.chip.cur').forEach(e=>e.classList.remove('cur'));
+  if(!cur)return;
+  const on=Array.from(cs.querySelectorAll('.chip')).find(e=>e.dataset.v===cur);
+  if(!on)return;
+  on.classList.add('cur');
+  const a=on.offsetLeft,b=a+on.offsetWidth;
+  if(a<cs.scrollLeft)cs.scrollLeft=a-8;else if(b>cs.scrollLeft+cs.clientWidth)cs.scrollLeft=b-cs.clientWidth+8;
+}
+addEventListener('scroll',()=>{if(!SPYQ)SPYQ=requestAnimationFrame(()=>spy())},{passive:true});
 function sers(){return D.keywords.find(k=>k.id===S.kw)}
 function color(t){const i=S.sel.indexOf(t);return i<0?null:'var(--s'+(i+1)+')'}
 function mktView(){
@@ -423,6 +444,7 @@ function render(){
   const nc=$('.chips');if(nc){nc.scrollLeft=cl;const on=nc.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nc.scrollLeft)nc.scrollLeft=a-8;else if(b>nc.scrollLeft+nc.clientWidth)nc.scrollLeft=b-nc.clientWidth+8}}
   const nb=$('#kwbar');
   if(nb){nb.scrollLeft=sl;const on=nb.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nb.scrollLeft)nb.scrollLeft=a-8;else if(b>nb.scrollLeft+nb.clientWidth)nb.scrollLeft=b-nb.clientWidth+8}}
+  spy(true);
   if(S.view==='kw')updateChart();
 }
 async function loadDay(d){
