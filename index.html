@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.7">
+<meta name="app-version" content="0.5.8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:640px){.chip{padding:5px 10px;font-size:12.5px}}
 .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--btl);background:var(--bt);color:var(--ink2);font-size:13px}
 .chip.on{background:var(--bs);border-color:var(--bs);color:var(--bst);font-weight:500}
-.tbx{--tbg:var(--chip);--tfg:var(--ink);background:color-mix(in srgb,var(--tfg) 3.5%,var(--sf));border:1px solid color-mix(in srgb,var(--tfg) 14%,transparent);border-radius:10px;padding:0 12px;margin:0 0 14px;break-inside:avoid}
+.tbx{container-type:inline-size;--tbg:var(--chip);--tfg:var(--ink);background:color-mix(in srgb,var(--tfg) 3.5%,var(--sf));border:1px solid color-mix(in srgb,var(--tfg) 14%,transparent);border-radius:10px;padding:0 12px;margin:0 0 14px;break-inside:avoid}
 .t-market{--tbg:#f3f7fd;--tfg:#2a62b0}.t-ai_tech{--tbg:#f6f4fd;--tfg:#5642b5}.t-geopolitics{--tbg:#fdf6f0;--tfg:#a8501f}.t-domestic{--tbg:#f2f9f4;--tfg:#2a7447}.t-crypto{--tbg:#fdf9ee;--tfg:#7f5a0a}
 :root[data-theme=dark] .t-market{--tbg:#141b26;--tfg:#8bb8f4}:root[data-theme=dark] .t-ai_tech{--tbg:#1a1826;--tfg:#b3a6f2}:root[data-theme=dark] .t-geopolitics{--tbg:#231a15;--tfg:#f0a97e}:root[data-theme=dark] .t-domestic{--tbg:#141f18;--tfg:#7fd49a}:root[data-theme=dark] .t-crypto{--tbg:#221d11;--tfg:#f0c866}
 .chip.tc{background:color-mix(in srgb,var(--tfg) 4%,var(--sf));color:var(--tfg);border-color:color-mix(in srgb,var(--tfg) 35%,transparent)}
@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mr{display:flex;justify-content:flex-end;gap:6px;min-width:0;max-width:260px;font-size:11px;line-height:1.45;color:var(--ink2);white-space:nowrap}
 .mr .sr{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mr .tm{flex:none;color:var(--ink3)}
-@media(max-width:640px){.th{display:block}.th h3{font-size:15px;line-height:1.38}.mr{justify-content:flex-end;max-width:none;margin-top:3px}}
+@container (max-width:559px){.th{display:block}.th h3{font-size:15px;line-height:1.38}.mr{justify-content:flex-end;max-width:none;margin-top:3px}}
 .art p{margin:6px 0 8px;color:var(--ink2);font-size:14px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tg{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--sf);border:0;color:var(--ink)}
@@ -205,7 +205,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 책임은 본인에게 있습니다.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.7';
+const APP_VERSION='0.5.8';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
