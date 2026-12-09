@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24시간 빅뉴스</title>
-<meta name="app-version" content="0.5.6">
+<meta name="app-version" content="0.5.7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="24시간 빅뉴스">
 <meta property="og:title" content="24시간 빅뉴스">
@@ -31,8 +31,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
-.tboxes{margin-top:12px}
-@media(min-width:600px){.tboxes{column-count:2;column-gap:16px}}
+.tboxes{margin-top:12px;--cols:1}
+.tboxes.mas{column-count:auto;position:relative}
+.tboxes.mas>.tbx{position:absolute;left:0;top:0;margin:0}
+@media(min-width:600px){.tboxes{column-count:2;column-gap:16px;--cols:2}}
 @media(min-width:1000px){
 .wrap{max-width:1240px;padding:0 24px 48px}
 .tboxes{column-gap:20px}
@@ -72,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .banner{margin:10px 0;padding:8px 10px;border-radius:6px;background:var(--wn-bg);color:var(--wn);font-size:13px}
  @media(min-width:1400px){
 .wrap{max-width:1800px;padding:0 40px 56px}
-.tboxes{column-count:3;column-gap:24px}
+.tboxes{column-count:3;column-gap:24px;--cols:3}
 .kwgrid{gap:0 40px}
 }
 .tabs{display:flex;gap:8px;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5;height:58px}
@@ -203,7 +205,7 @@ details td:first-child,details th:first-child{text-align:left}
   <p class="foot"><span>자동 수집된 데이터입니다. 투자 판단 책임은 본인에게 있습니다.</span><span id="ver"></span></p>
 </div>
 <script>
-const APP_VERSION='0.5.6';
+const APP_VERSION='0.5.7';
 document.getElementById('ver').textContent='v'+APP_VERSION;
 (function(){const a=document.querySelector('.ns:not(.sv)');if(a&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))a.href='https://m.stock.naver.com/'})();
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
@@ -264,12 +266,34 @@ function newsView(){
   return h;
 }
 
+let MRO=null,MQ=0;
+function masonry(){
+  MQ=0;
+  const tb=$('.tboxes');if(!tb)return;
+  const n=Math.max(1,parseInt(getComputedStyle(tb).getPropertyValue('--cols'))||1),it=Array.from(tb.children);
+  if(n<2||it.length<2){tb.classList.remove('mas');tb.style.height='';it.forEach(e=>{e.style.width='';e.style.transform=''});return}
+  tb.classList.add('mas');
+  const g=parseFloat(getComputedStyle(tb).columnGap)||16,w=(tb.clientWidth-g*(n-1))/n;
+  it.forEach(e=>{e.style.width=w+'px'});
+  const h=new Array(n).fill(0);
+  it.forEach(e=>{let c=0;for(let i=1;i<n;i++)if(h[i]<h[c]-.5)c=i;e.style.transform='translate('+c*(w+g)+'px,'+h[c]+'px)';h[c]+=e.offsetHeight+14});
+  tb.style.height=Math.max.apply(null,h)-14+'px';
+}
+const masonryQ=()=>{if(!MQ)MQ=requestAnimationFrame(masonry)};
+function masonryInit(){
+  if(MRO)MRO.disconnect();
+  const tb=$('.tboxes');if(!tb)return;
+  masonry();
+  if(window.ResizeObserver){MRO=MRO||new ResizeObserver(masonryQ);Array.from(tb.children).forEach(e=>MRO.observe(e));MRO.observe($('#view'))}
+}
+addEventListener('resize',masonryQ);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(masonryQ);
 let SPYT=null,SPYQ=0;
 function spy(force){
   SPYQ=0;
   const cs=$('.chips'),tb=$('.tboxes');
   const clr=()=>{document.querySelectorAll('.chip.cur').forEach(e=>e.classList.remove('cur'));SPYT=null};
-  if(!cs||!tb||S.view!=='news'||S.topic!=='all'||getComputedStyle(tb).columnCount!=='auto'){clr();return}
+  if(!cs||!tb||S.view!=='news'||S.topic!=='all'||(parseInt(getComputedStyle(tb).getPropertyValue('--cols'))||1)>1){clr();return}
   const line=cs.getBoundingClientRect().bottom+8;let cur=null;
   const bx=document.querySelectorAll('.tbx');bx.forEach(b=>{if(b.getBoundingClientRect().top<=line)cur=b.dataset.t});
   if(bx.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=bx[bx.length-1].dataset.t;
@@ -446,6 +470,7 @@ function render(){
   const nc=$('.chips');if(nc){nc.scrollLeft=cl;const on=nc.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nc.scrollLeft)nc.scrollLeft=a-8;else if(b>nc.scrollLeft+nc.clientWidth)nc.scrollLeft=b-nc.clientWidth+8}}
   const nb=$('#kwbar');
   if(nb){nb.scrollLeft=sl;const on=nb.querySelector('.chip.on');if(on){const a=on.offsetLeft,b=a+on.offsetWidth;if(a<nb.scrollLeft)nb.scrollLeft=a-8;else if(b>nb.scrollLeft+nb.clientWidth)nb.scrollLeft=b-nb.clientWidth+8}}
+  masonryInit();
   spy(true);
   if(S.view==='kw')updateChart();
 }
