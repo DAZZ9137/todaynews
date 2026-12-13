@@ -291,7 +291,7 @@
           "reason": "직접 공시 없음 — 수요처 연결"
         },
         {
-          "ticker": "000660",
+          "ticker": "000660.KS",
           "name": "SK하이닉스",
           "market": "KR",
           "exchange": "KOSPI",
@@ -300,7 +300,7 @@
           "reason": "카운터포인트 3분기 HBM 점유율 44% 집계 — 시장조사 발표"
         },
         {
-          "ticker": "005930",
+          "ticker": "005930.KS",
           "name": "삼성전자",
           "market": "KR",
           "exchange": "KOSPI",
@@ -309,7 +309,7 @@
           "reason": "카운터포인트 3분기 HBM 점유율 35% 집계 — 시장조사 발표"
         },
         {
-          "ticker": "042700",
+          "ticker": "042700.KS",
           "name": "한미반도체",
           "market": "KR",
           "exchange": "KOSPI",
@@ -318,7 +318,7 @@
           "reason": "직접 공시 없음 — 설비투자 연결"
         },
         {
-          "ticker": "058470",
+          "ticker": "058470.KQ",
           "name": "리노공업",
           "market": "KR",
           "exchange": "KOSDAQ",
@@ -367,7 +367,7 @@
           "reason": "직접 공시 없음 — 업종 연결"
         },
         {
-          "ticker": "005930",
+          "ticker": "005930.KS",
           "name": "삼성전자",
           "market": "KR",
           "exchange": "KOSPI",
@@ -390,7 +390,7 @@
       ],
       "companies": [
         {
-          "ticker": "005930",
+          "ticker": "005930.KS",
           "name": "삼성전자",
           "market": "KR",
           "exchange": "KOSPI",
@@ -399,7 +399,7 @@
           "reason": "거래소 수급·카운터포인트 점유율 집계"
         },
         {
-          "ticker": "000660",
+          "ticker": "000660.KS",
           "name": "SK하이닉스",
           "market": "KR",
           "exchange": "KOSPI",
@@ -408,7 +408,7 @@
           "reason": "거래소 수급 집계, 자사주 매입 종료 예정(보도)"
         },
         {
-          "ticker": "035420",
+          "ticker": "035420.KS",
           "name": "NAVER",
           "market": "KR",
           "exchange": "KOSPI",
@@ -417,7 +417,7 @@
           "reason": "직접 공시 없음 — 수급 연결"
         },
         {
-          "ticker": "042700",
+          "ticker": "042700.KS",
           "name": "한미반도체",
           "market": "KR",
           "exchange": "KOSPI",
@@ -457,7 +457,7 @@
           "reason": "직접 공시 없음 — 유가 연결"
         },
         {
-          "ticker": "010950",
+          "ticker": "010950.KS",
           "name": "S-Oil",
           "market": "KR",
           "exchange": "KOSPI",
@@ -466,7 +466,7 @@
           "reason": "직접 공시 없음 — 업종 연결"
         },
         {
-          "ticker": "024060",
+          "ticker": "024060.KQ",
           "name": "흥구석유",
           "market": "KR",
           "exchange": "KOSDAQ",
@@ -514,7 +514,7 @@
           "reason": "직접 공시 없음 — 가격 연결"
         },
         {
-          "ticker": "041190",
+          "ticker": "041190.KQ",
           "name": "우리기술투자",
           "market": "KR",
           "exchange": "KOSDAQ",
@@ -523,7 +523,7 @@
           "reason": "직접 공시 없음 — 테마 연결"
         },
         {
-          "ticker": "003530",
+          "ticker": "003530.KS",
           "name": "한화투자증권",
           "market": "KR",
           "exchange": "KOSPI",
